@@ -14,4 +14,4 @@ class project(models.Model):
         return self.status
 
     def __str__(self):
-        return f"{self.Employee.name} - {self.owner}"
+        return f"{self.employee.name} - {self.owner}"
