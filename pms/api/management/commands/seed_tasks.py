@@ -3,21 +3,28 @@
 import random
 from django.core.management.base import BaseCommand
 from faker import Faker
-from api.status.model import  Status
+from api.project.model import project as pd
+from api.status.model import status as sd
+from api.tasks.model import tasks  
 
 class Command(BaseCommand):
     help = 'Seed the database with tasks data'
 
+    def add_arguments(self, parser):
+        parser.add_argument('n', type=int, help='The number of tasks to create')
+
     def handle(self, *args, **kwargs):
         fake = Faker()
+        n = kwargs['n']
 
-        # Number of tasks to create
-        num_tasks = 10  # You can adjust this as needed
+        projects = pd.objects.all()
+        statuses = sd.objects.all()
 
-        projects = Project.objects.all()
-        statuses = Status.objects.all()
+        if not projects.exists() or not statuses.exists():
+            self.stdout.write(self.style.WARNING('No projects or statuses found. Please seed projects and statuses first.'))
+            return
 
-        for _ in range(num_tasks):
+        for _ in range(n):
             project = random.choice(projects)
             status = random.choice(statuses)
 
@@ -32,10 +39,8 @@ class Command(BaseCommand):
                 'comment': fake.text(max_nb_chars=200)
             }
 
-            task_obj, created = Tasks.objects.get_or_create(
+            task_obj, created = tasks.objects.get_or_create(
                 title=task_data['title'],
-                project=project,
-                status=status,
                 defaults=task_data
             )
 
