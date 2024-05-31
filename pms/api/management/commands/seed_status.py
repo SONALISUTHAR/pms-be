@@ -17,7 +17,7 @@ class Command(BaseCommand):
             status_data = {
                 'title': fake.word(),
                 'description': fake.sentence(),
-                'tags': fake.word()
+                'roles': fake.word()
             }
 
             status_obj, created = status.objects.get_or_create(
