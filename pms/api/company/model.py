@@ -11,4 +11,4 @@ class company(models.Model):
     update=models.DateTimeField(auto_now=True)
     owner_name=models.CharField(max_length=50)
     def __str__(self):
-        return self.address_id
+        return self.name

@@ -10,7 +10,5 @@ class address(models.Model):
     city=models.CharField(max_length=100,null=False,blank=False)
     state=models.CharField(max_length=100,null=False,blank=False)
     pincode=models.IntegerField(null=False,blank=False)
-
-
     def __str__(self):
         return f"{self.address}"
