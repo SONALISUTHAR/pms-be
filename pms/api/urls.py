@@ -22,7 +22,9 @@ from api.project import view as projectView
 from api.status import view as statusView
 from api.tasks import view as tasksView
 from api.comment import view as commentView
-from api.member import view as memberView
+# from api.member import view as memberView
+from api.address import view as addressView 
+from api.subtasks import view as subtasksView
 from rest_framework import routers
 from rest_framework import permissions
 from drf_yasg.views import get_schema_view
@@ -35,7 +37,9 @@ router.register(r'project',projectView.projectViewset),
 router.register(r'tasks',tasksView.tasksViewset),
 router.register(r'status',statusView.statusViewset),
 router.register(r'comment',commentView.commentViewset),
-router.register(r'member',memberView.memberViewset),
+# router.register(r'member',memberView.memberViewset),
+router.register(r'address',addressView.addressViewset),
+router.register(r'subtasks',subtasksView.subtasksViewset),
 
 
 

@@ -1,36 +1,29 @@
 # your_app/management/commands/seed_company.py
-
 import random
+import string
 from django.core.management.base import BaseCommand
-from faker import Faker
-from api.company.model import company
+from api.company.model import company as co
+from api.address.model import address
 
 class Command(BaseCommand):
-    help = 'Seed the database with company data'
+    help = 'Seed the database with random company'
 
     def add_arguments(self, parser):
-        parser.add_argument('n', type=int, help='The number of companies to create')
+        parser.add_argument('n', type=int, help='Indicates the number of companies to be created')
 
     def handle(self, *args, **kwargs):
-        fake = Faker()
         n = kwargs['n']
-
+        addresses = address.objects.all()
         for _ in range(n):
-            company_data = {
-                'name': fake.company(),
-                'location': fake.city(),
-                'about': fake.text(max_nb_chars=200),
-                'type': random.choice(['IT', 'Non IT', 'OTHER']),
-                'added_date': fake.date_time_this_month(),
-                'active': fake.boolean()
-            }
-
-            company_obj, created = company.objects.get_or_create(
-                name=company_data['name'],
-                defaults=company_data
+            company = co.objects.create(
+                name=self._generate_random_string(20),
+                address_id=random.choice(addresses),
+                description=self._generate_random_string(200),
+                type=random.choice(['IT', 'Non IT', 'OTHER']),
+                owner_name=self._generate_random_string(10)
             )
+        self.stdout.write(self.style.SUCCESS(f'Successfully created {n} companies.'))
 
-            if created:
-                self.stdout.write(self.style.SUCCESS(f'Successfully created company: {company_obj.name}'))
-            else:
-                self.stdout.write(self.style.WARNING(f'Company already exists: {company_obj.name}'))
+    def _generate_random_string(self, length):
+        letters = string.ascii_letters
+        return ''.join(random.choice(letters) for _ in range(length))

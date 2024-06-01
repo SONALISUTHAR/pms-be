@@ -1,50 +1,44 @@
 # your_app/management/commands/seed_tasks.py
-
 import random
+import string
 from django.core.management.base import BaseCommand
-from faker import Faker
-from api.project.model import project as pd
-from api.status.model import status as sd
-from api.tasks.model import tasks  
+from api.tasks.model import tasks
+from api.project.model import project as pt
+from api.status.model import status as ss
+from django.utils.crypto import get_random_string
 
 class Command(BaseCommand):
-    help = 'Seed the database with tasks data'
+    help = 'Seed the database with random tasks'
 
     def add_arguments(self, parser):
-        parser.add_argument('n', type=int, help='The number of tasks to create')
+        parser.add_argument('num_tasks', type=int, help='Indicates the number of tasks to be created')
 
     def handle(self, *args, **kwargs):
-        fake = Faker()
-        n = kwargs['n']
+        num_tasks = kwargs['num_tasks']
+        projects = pt.objects.all()
+        statuses = ss.objects.all()
 
-        projects = pd.objects.all()
-        statuses = sd.objects.all()
-
-        if not projects.exists() or not statuses.exists():
-            self.stdout.write(self.style.WARNING('No projects or statuses found. Please seed projects and statuses first.'))
+        if not projects.exists():
+            self.stdout.write(self.style.WARNING('No projects found. Aborting seed.'))
             return
 
-        for _ in range(n):
+        if not statuses.exists():
+            self.stdout.write(self.style.WARNING('No statuses found. Aborting seed.'))
+            return
+
+        for _ in range(num_tasks):
             project = random.choice(projects)
             status = random.choice(statuses)
 
-            task_data = {
-                'title': fake.sentence(nb_words=4),
-                'description': fake.text(max_nb_chars=100),
-                'project': project,
-                'tags': random.choice(['coding', 'testing', 'development']),
-                'status': status,
-                'owner': fake.name(),
-                'assignee': fake.first_name(),
-                'comment': fake.text(max_nb_chars=200)
-            }
-
-            task_obj, created = tasks.objects.get_or_create(
-                title=task_data['title'],
-                defaults=task_data
+            tasks.objects.create(
+                title=get_random_string(10),
+                description=get_random_string(50),
+                project=project,
+                tags=random.choice(['coding', 'testing', 'development']),
+                status=status,
+                owner=get_random_string(10),
+                assignee=get_random_string(5),
+                comment=get_random_string(100),
             )
 
-            if created:
-                self.stdout.write(self.style.SUCCESS(f'Successfully created task: {task_obj.title}'))
-            else:
-                self.stdout.write(self.style.WARNING(f'Task already exists: {task_obj.title}'))
+        self.stdout.write(self.style.SUCCESS(f'Successfully created {num_tasks} tasks.'))

@@ -1,46 +1,30 @@
 # your_app/management/commands/seed_project.py
-
 import random
+import string
 from django.core.management.base import BaseCommand
-from faker import Faker
-from api.Employee.model import Employee
 from api.project.model import project
-
+from api.company.model import company as co
+from django.utils.crypto import get_random_string
 
 class Command(BaseCommand):
-    help = 'Seed the database with project data'
+    help = 'Seed the database with random projects'
 
     def add_arguments(self, parser):
-        parser.add_argument('n', type=int, help='The number of projects to create')
+        parser.add_argument('num_projects', type=int, help='Indicates the number of projects to be created')
 
     def handle(self, *args, **kwargs):
-        fake = Faker()
-        n = kwargs['n']
+        num_projects = kwargs['num_projects']
+        companies = co.objects.all()
 
-        employees = Employee.objects.all()
+        for _ in range(num_projects):
+            company = random.choice(companies)
 
-        if not employees.exists():
-            self.stdout.write(self.style.WARNING('No employees found. Please seed employees first.'))
-            return
-
-        for _ in range(n):
-            employee = random.choice(employees)
-
-            project_data = {
-                'title': fake.sentence(nb_words=4),
-                'description': fake.text(max_nb_chars=100),
-                'name': fake.name(),
-                'status': random.choice(['In Progress', 'Completed', 'On Hold']),
-                'tags': random.choice(['Departement head', 'manger', 'employee']),
-                'employee': employee
-            }
-
-            project_obj, created = project.objects.get_or_create(
-                title=project_data['title'],
-                defaults=project_data
+            project.objects.create(
+                title=get_random_string(10),
+                description=get_random_string(50),
+                status=random.choice(['Pending', 'In Progress', 'Completed']),
+                tags=random.choice(['Department head', 'Manager', 'Employee']),
+                Owner_name=company,
             )
 
-            if created:
-                self.stdout.write(self.style.SUCCESS(f'Successfully created project: {project_obj.title}'))
-            else:
-                self.stdout.write(self.style.WARNING(f'Project already exists: {project_obj.title}'))
+        self.stdout.write(self.style.SUCCESS(f'Successfully created {num_projects} projects.'))

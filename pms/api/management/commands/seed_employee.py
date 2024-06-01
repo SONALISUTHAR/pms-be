@@ -1,46 +1,37 @@
 # your_app/management/commands/seed_employee.py
-
 import random
+import string
 from django.core.management.base import BaseCommand
-from faker import Faker
-from api.company.model import company as companyModel
 from api.Employee.model import Employee
+from api.address.model import address as ad
+from api.company.model import company as co
+from django.utils.crypto import get_random_string
 
 class Command(BaseCommand):
-    help = 'Seed the database with employee data'
+    help = 'Seed the database with random employees'
 
     def add_arguments(self, parser):
-        parser.add_argument('n', type=int, help='The number of employees to create')
+        parser.add_argument('num_employees', type=int, help='Indicates the number of employees to be created')
 
     def handle(self, *args, **kwargs):
-        fake = Faker()
-        n = kwargs['n']
+        num_employees = kwargs['num_employees']
+        addresses = ad.objects.all()
+        companies = co.objects.all()
+        positions = ['Manager', 'Software Engineer', 'Project Leader']
 
-        companies = companyModel.objects.all()
-
-        if not companies.exists():
-            self.stdout.write(self.style.WARNING('No companies found. Please seed companies first.'))
-            return
-
-        for _ in range(n):
+        for _ in range(num_employees):
+            address = random.choice(addresses)
             company = random.choice(companies)
+            position = random.choice(positions)
 
-            employee_data = {
-                'name': fake.unique.name(),
-                'email': fake.unique.email(),
-                'address': fake.address(),
-                'phone': fake.msisdn()[:10],  # Ensure the phone number has at most 10 characters
-                'about': fake.text(max_nb_chars=200),
-                'position': random.choice(['MANNGER', 'Software Engineer', 'ProjectLeader']),
-                'company': company
-            }
-
-            employee_obj, created = Employee.objects.get_or_create(
-                name=employee_data['name'],
-                defaults=employee_data
+            Employee.objects.create(
+                name=get_random_string(10),
+                email=f"{get_random_string(5)}@example.com",
+                address_id=address,
+                phone=''.join(random.choices(string.digits, k=10)),
+                about=get_random_string(50),
+                position=position,
+                company_name=company,
             )
 
-            if created:
-                self.stdout.write(self.style.SUCCESS(f'Successfully created employee: {employee_obj.name}'))
-            else:
-                self.stdout.write(self.style.WARNING(f'Employee already exists: {employee_obj.name}'))
+        self.stdout.write(self.style.SUCCESS(f'Successfully created {num_employees} employees.'))
