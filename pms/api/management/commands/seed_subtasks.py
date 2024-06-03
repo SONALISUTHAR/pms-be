@@ -1,34 +1,39 @@
-# your_app/management/commands/seed_subtasks.py
-import random
-import string
+# api/management/commands/seed_subtasks.py
+
+import uuid
 from django.core.management.base import BaseCommand
-from api.subtasks.model import subtasks
-from api.tasks.model import tasks as ts
-from django.utils.crypto import get_random_string
+from faker import Faker
+from api.tasks.model import tasks  # Adjust the import as per your actual tasks model location
+from api.subtasks.model import subtasks  # Adjust the import as per your actual subtasks model location
 
 class Command(BaseCommand):
-    help = 'Seed the database with random subtasks'
+    help = 'Seed the database with subtasks'
 
     def add_arguments(self, parser):
-        parser.add_argument('num_subtasks', type=int, help='Indicates the number of subtasks to be created')
+        parser.add_argument('num', type=int, help='Indicates the number of subtasks to be created')
 
     def handle(self, *args, **kwargs):
-        num_subtasks = kwargs['num_subtasks']
-        tasks = ts.objects.all()
+        num = kwargs['num']
+        fake = Faker()
 
-        for _ in range(num_subtasks):
-            task = random.choice(tasks)
+        task_objects = tasks.objects.all()
 
-            subtasks.objects.create(
-                title=get_random_string(10),
-                description=get_random_string(50),
-                project=get_random_string(20),  # Change this to match your project field type
-                tags=random.choice(['ontrack', 'offtrack', 'hold', 'done']),
-                status=get_random_string(20),  # Change this to match your status field type
-                owner=get_random_string(10),
-                assignee=get_random_string(5),
-                comment=get_random_string(100),
-                tasks=task,
+        if not task_objects.exists():
+            self.stdout.write(self.style.ERROR('No tasks found in the database.'))
+            return
+
+        for _ in range(num):
+            task = fake.random_element(elements=task_objects)
+            subtask = subtasks.objects.create(
+                id=uuid.uuid4(),
+                title=fake.sentence(nb_words=3),
+                description=fake.text(max_nb_chars=100),
+                project=fake.word(),
+                tags=fake.random_element(elements=['ontrack', 'offtrack', 'hold', 'done']),
+                status=fake.word(),
+                owner=fake.name(),
+                assignee=fake.user_name(),
+                comment=fake.text(max_nb_chars=200),
+                tasks=task
             )
-
-        self.stdout.write(self.style.SUCCESS(f'Successfully created {num_subtasks} subtasks.'))
+            self.stdout.write(self.style.SUCCESS(f'Subtask "{subtask.title}" created.'))

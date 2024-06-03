@@ -13,3 +13,6 @@ class subtasks(models.Model):
     assignee=models.CharField(max_length=15)
     comment=models.TextField()
     tasks=models.ForeignKey(tasks,on_delete=models.CASCADE)
+
+    def __str__(self):
+        return f"{self.title}, {self.status}"

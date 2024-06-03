@@ -3,9 +3,9 @@
 import uuid
 from django.core.management.base import BaseCommand
 from faker import Faker
-from api.project.models import Project  # Adjust the import as per your actual project model location
-from api.status.models import Status  # Adjust the import as per your actual status model location
-from api.tasks.models import Tasks  # Adjust the import as per your actual tasks model location
+from api.project.model import project as pd # Adjust the import as per your actual project model location
+from api.status.model import status as ss # Adjust the import as per your actual status model location
+from api.tasks.model import tasks as tk # Adjust the import as per your actual tasks model location
 
 class Command(BaseCommand):
     help = 'Seed the database with tasks'
@@ -17,8 +17,8 @@ class Command(BaseCommand):
         num = kwargs['num']
         fake = Faker()
 
-        projects = Project.objects.all()
-        statuses = Status.objects.all()
+        projects = pd.objects.all()
+        statuses = ss.objects.all()
 
         if not projects.exists():
             self.stdout.write(self.style.ERROR('No projects found in the database.'))
@@ -31,7 +31,7 @@ class Command(BaseCommand):
         for _ in range(num):
             project = fake.random_element(elements=projects)
             status = fake.random_element(elements=statuses)
-            task = Tasks.objects.create(
+            task = tk.objects.create(
                 id=uuid.uuid4(),
                 title=fake.sentence(nb_words=3),
                 description=fake.text(max_nb_chars=100),
