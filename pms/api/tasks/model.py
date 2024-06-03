@@ -12,3 +12,4 @@ class tasks(models.Model):
     owner=models.CharField(max_length=50)
     assignee=models.CharField(max_length=15)
     comment=models.TextField()
+    
