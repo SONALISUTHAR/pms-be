@@ -10,4 +10,4 @@ class project(models.Model):
     Owner_name=models.ForeignKey(company,on_delete=models.CASCADE)
 
     def __str__(self):
-        return f"{self.title}, {self.Owner_name}"
+        return f"{self.title}, {self.status}"

@@ -1,44 +1,45 @@
-# your_app/management/commands/seed_tasks.py
-import random
-import string
+# api/management/commands/seed_tasks.py
+
+import uuid
 from django.core.management.base import BaseCommand
-from api.tasks.model import tasks
-from api.project.model import project as pt
-from api.status.model import status as ss
-from django.utils.crypto import get_random_string
+from faker import Faker
+from api.project.models import Project  # Adjust the import as per your actual project model location
+from api.status.models import Status  # Adjust the import as per your actual status model location
+from api.tasks.models import Tasks  # Adjust the import as per your actual tasks model location
 
 class Command(BaseCommand):
-    help = 'Seed the database with random tasks'
+    help = 'Seed the database with tasks'
 
     def add_arguments(self, parser):
-        parser.add_argument('num_tasks', type=int, help='Indicates the number of tasks to be created')
+        parser.add_argument('num', type=int, help='Indicates the number of tasks to be created')
 
     def handle(self, *args, **kwargs):
-        num_tasks = kwargs['num_tasks']
-        projects = pt.objects.all()
-        statuses = ss.objects.all()
+        num = kwargs['num']
+        fake = Faker()
+
+        projects = Project.objects.all()
+        statuses = Status.objects.all()
 
         if not projects.exists():
-            self.stdout.write(self.style.WARNING('No projects found. Aborting seed.'))
+            self.stdout.write(self.style.ERROR('No projects found in the database.'))
             return
 
         if not statuses.exists():
-            self.stdout.write(self.style.WARNING('No statuses found. Aborting seed.'))
+            self.stdout.write(self.style.ERROR('No statuses found in the database.'))
             return
 
-        for _ in range(num_tasks):
-            project = random.choice(projects)
-            status = random.choice(statuses)
-
-            tasks.objects.create(
-                title=get_random_string(10),
-                description=get_random_string(50),
+        for _ in range(num):
+            project = fake.random_element(elements=projects)
+            status = fake.random_element(elements=statuses)
+            task = Tasks.objects.create(
+                id=uuid.uuid4(),
+                title=fake.sentence(nb_words=3),
+                description=fake.text(max_nb_chars=100),
                 project=project,
-                tags=random.choice(['coding', 'testing', 'development']),
+                tags=fake.random_element(elements=[('coding', 'coding'), ('testing', 'testing'), ('development', 'development')]),
                 status=status,
-                owner=get_random_string(10),
-                assignee=get_random_string(5),
-                comment=get_random_string(100),
+                owner=fake.name(),
+                assignee=fake.user_name(),
+                comment=fake.text(max_nb_chars=200)
             )
-
-        self.stdout.write(self.style.SUCCESS(f'Successfully created {num_tasks} tasks.'))
+            self.stdout.write(self.style.SUCCESS(f'Task "{task.title}" created.'))
