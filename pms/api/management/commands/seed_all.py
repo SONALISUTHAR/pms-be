@@ -17,6 +17,7 @@ class Command(BaseCommand):
             'api.management.commands.seed_project',
             'api.management.commands.seed_status',
             'api.management.commands.seed_tasks',
+            'api.management.commands.seed_member',
             
             # Add more seed script paths here as needed
         ]

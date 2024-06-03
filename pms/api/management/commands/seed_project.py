@@ -29,7 +29,7 @@ class Command(BaseCommand):
             project_data = {
                 'title': fake.sentence(nb_words=4),
                 'description': fake.text(max_nb_chars=100),
-                'owner': fake.name(),
+                'name': fake.name(),
                 'status': random.choice(['In Progress', 'Completed', 'On Hold']),
                 'tags': random.choice(['Departement head', 'manger', 'employee']),
                 'employee': employee
