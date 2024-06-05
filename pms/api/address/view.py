@@ -1,6 +1,6 @@
 from rest_framework.viewsets import ModelViewSet
-from api.address.model import address
-from api.address.serializer import addressSerializer
+from api.Address.model import Address
+from api.Address.serializer import AddressSerializer
 class addressViewset(ModelViewSet):
-    queryset = address.objects.all()
-    serializer_class = addressSerializer
+    queryset = Address.objects.all()
+    serializer_class = AddressSerializer

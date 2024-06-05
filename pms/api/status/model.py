@@ -1,6 +1,6 @@
 from django.db import models
 import uuid
-class status(models.Model):
+class Status(models.Model):
     id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
     title=models.CharField(max_length=100)
     description=models.CharField(max_length=100)

@@ -16,15 +16,14 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path,include
-from api.company import views as companyView
-from api.Employee import view as EmployeeView
-from api.project import view as projectView
-from api.status import view as statusView
-from api.tasks import view as tasksView
-from api.comment import view as commentView
-# from api.member import view as memberView
-from api.address import view as addressView 
-from api.subtasks import view as subtasksView
+from api.Company import views as companyView
+from api.Employee import view as employeeView
+from api.Project import view as projectView
+from api.Status import view as statusView
+from api.Tasks import view as tasksView
+from api.Comment import view as commentView
+from api.Address import view as addressView 
+from api.Subtasks import view as subtasksView
 from rest_framework import routers
 from rest_framework import permissions
 from drf_yasg.views import get_schema_view
@@ -32,14 +31,13 @@ from drf_yasg import openapi
 
 router=routers.DefaultRouter()
 router.register(r'companies',companyView.CompanyViewset),
-router.register(r'Employee',EmployeeView.EmployeeViewset),
-router.register(r'project',projectView.projectViewset),
-router.register(r'tasks',tasksView.tasksViewset),
-router.register(r'status',statusView.statusViewset),
+router.register(r'employee',employeeView.EmployeeViewset),
+router.register(r'project',projectView.ProjectViewset),
+router.register(r'tasks',tasksView.TasksViewset),
+router.register(r'status',statusView.StatusViewset),
 router.register(r'comment',commentView.commentViewset),
-# router.register(r'member',memberView.memberViewset),
 router.register(r'address',addressView.addressViewset),
-router.register(r'subtasks',subtasksView.subtasksViewset),
+router.register(r'subtasks',subtasksView.SubtasksViewset),
 
 
 

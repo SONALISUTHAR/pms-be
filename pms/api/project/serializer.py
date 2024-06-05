@@ -1,6 +1,6 @@
 from rest_framework import serializers
-from api.project.model import project
-class projectSerializer(serializers.HyperlinkedModelSerializer):
+from api.Project.model import Project
+class ProjectSerializer(serializers.HyperlinkedModelSerializer):
     class Meta:
-        model=project
+        model=Project
         fields="__all__"

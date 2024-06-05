@@ -1,6 +1,6 @@
 from rest_framework import serializers
-from api.comment.model import comment
-class commentSerializer(serializers.HyperlinkedModelSerializer):
+from api.Comment.model import Comment
+class CommentSerializer(serializers.HyperlinkedModelSerializer):
     class Meta:
-        model=comment
+        model=Comment
         fields="__all__"
