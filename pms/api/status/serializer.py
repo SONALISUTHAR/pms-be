@@ -1,6 +1,6 @@
 from rest_framework import serializers
-from api.status.model import status
-class statusSerializer(serializers.HyperlinkedModelSerializer):
+from api.Status.model import Status
+class StatusSerializer(serializers.HyperlinkedModelSerializer):
     class Meta:
-        model=status
+        model=Status
         fields="__all__"

@@ -1,6 +1,6 @@
 from rest_framework.viewsets import ModelViewSet
-from api.comment.model import comment
-from api.comment.serializer import commentSerializer
+from api.Comment.model import Comment
+from api.Comment.serializer import CommentSerializer
 class commentViewset(ModelViewSet):
-    queryset = comment.objects.all()
-    serializer_class = commentSerializer
+    queryset = Comment.objects.all()
+    serializer_class = CommentSerializer

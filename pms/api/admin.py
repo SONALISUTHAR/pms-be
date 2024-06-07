@@ -1,18 +1,19 @@
 from django.contrib import admin
-from api.company.model import company
+from api.Company.model import Company
 from api.Employee.model import Employee
-from api.project.model import project
-from api.status.model import status
-from api.tasks.model import tasks
-from api.comment.model import comment
-from api.member.model import member
-
+from api.Project.model import Project
+from api.Status.model import Status
+from api.Tasks.model import Tasks
+from api.Comment.model import Comment
+from api.Address.model import Address
+from api.Subtasks.model import Subtasks
 
 # Register your models here.
-admin.site.register(company)
+admin.site.register(Company)
 admin.site.register(Employee)
-admin.site.register(project)
-admin.site.register(status)
-admin.site.register(tasks)
-admin.site.register(comment)
-admin.site.register(member)
+admin.site.register(Project)
+admin.site.register(Status)
+admin.site.register(Tasks)
+admin.site.register(Comment)
+admin.site.register(Address)
+admin.site.register(Subtasks)

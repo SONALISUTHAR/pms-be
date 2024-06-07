@@ -2,7 +2,7 @@
 import random
 import string
 from django.core.management.base import BaseCommand
-from api.status.model import status
+from api.Status.model import Status
 
 class Command(BaseCommand):
     help = 'Seed the database with random status'
@@ -13,7 +13,7 @@ class Command(BaseCommand):
     def handle(self, *args, **kwargs):
         n = kwargs['n']
         for _ in range(n):
-            status.objects.create(
+            Status.objects.create(
                 title=self._generate_random_string(100),
                 description=self._generate_random_string(100),
                 roles=self._generate_random_string(50)

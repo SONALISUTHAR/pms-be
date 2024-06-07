@@ -1,6 +1,7 @@
 from rest_framework.viewsets import ModelViewSet
-from api.company.model import company
-from api.company.serializer import CompanySerializer
+from api.Company.model import Company
+from api.Company.serializer import CompanySerializer
+
 class CompanyViewset(ModelViewSet):
-    queryset = company.objects.all()
+    queryset = Company.objects.all()
     serializer_class = CompanySerializer

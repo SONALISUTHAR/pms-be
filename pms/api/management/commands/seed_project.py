@@ -2,18 +2,18 @@
 
 import uuid
 from django.core.management.base import BaseCommand
-from api.company.model import company as co # Adjust the import as per your actual company model location
-from api.project.model import project as pd  # Adjust the import as per your actual project model location
+from api.Company.model import Company as co 
+from api.Project.model import Project as pd  
 from faker import Faker
 
 class Command(BaseCommand):
     help = 'Seed the database with projects'
 
     def add_arguments(self, parser):
-        parser.add_argument('num', type=int, help='Indicates the number of projects to be created')
+        parser.add_argument('n', type=int, help='Indicates the number of projects to be created')
 
     def handle(self, *args, **kwargs):
-        num = kwargs['num']
+        n = kwargs['n']
         fake = Faker()
 
         companies = co.objects.all()
@@ -22,7 +22,7 @@ class Command(BaseCommand):
             self.stdout.write(self.style.ERROR('No companies found in the database.'))
             return
 
-        for _ in range(num):
+        for _ in range(n):
             company = fake.random_element(elements=companies)
             project = pd.objects.create(
                 id=uuid.uuid4(),
@@ -30,6 +30,6 @@ class Command(BaseCommand):
                 description=fake.text(max_nb_chars=100),
                 status=fake.random_element(elements=['Pending', 'Ongoing', 'Completed']),
                 tags=fake.random_element(elements=[('Departement head', 'dh'), ('manager', 'manager'), ('employee', 'employee')]),
-                Owner_name=company
+                owner_name=company
             )
             self.stdout.write(self.style.SUCCESS(f'Project "{project.title}" created.'))

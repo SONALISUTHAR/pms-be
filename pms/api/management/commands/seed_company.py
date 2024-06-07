@@ -2,8 +2,8 @@
 import random
 import string
 from django.core.management.base import BaseCommand
-from api.company.model import company as co
-from api.address.model import address
+from api.Company.model import Company as co
+from api.Address.model import Address
 
 class Command(BaseCommand):
     help = 'Seed the database with random company'
@@ -13,7 +13,7 @@ class Command(BaseCommand):
 
     def handle(self, *args, **kwargs):
         n = kwargs['n']
-        addresses = address.objects.all()
+        addresses = Address.objects.all()
         for _ in range(n):
             company = co.objects.create(
                 name=self._generate_random_string(20),

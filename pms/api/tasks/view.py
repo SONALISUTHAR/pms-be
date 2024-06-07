@@ -1,6 +1,6 @@
 from rest_framework.viewsets import ModelViewSet
-from api.tasks.model import tasks
-from api.tasks.serializer import tasksSerializer
-class tasksViewset(ModelViewSet):
-    queryset = tasks.objects.all()
-    serializer_class = tasksSerializer
+from api.Tasks.model import Tasks
+from api.Tasks.serializer import TasksSerializer
+class TasksViewset(ModelViewSet):
+    queryset = Tasks.objects.all()
+    serializer_class = TasksSerializer

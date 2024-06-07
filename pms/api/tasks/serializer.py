@@ -1,6 +1,6 @@
 from rest_framework import serializers
-from api.tasks.model import tasks
-class tasksSerializer(serializers.HyperlinkedModelSerializer):
+from api.Tasks.model import Tasks
+class TasksSerializer(serializers.HyperlinkedModelSerializer):
     class Meta:
-        model=tasks
+        model=Tasks
         fields="__all__"

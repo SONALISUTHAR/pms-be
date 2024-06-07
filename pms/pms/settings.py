@@ -67,7 +67,11 @@ CORS_ALLOWED_ORIGINS = [
     "http://127.0.0.1:3000",
 ]
 
-
+#for pagination
+REST_FRAMEWORK = {
+    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
+    'PAGE_SIZE': 10,  # Adjust this value based on your requirements
+}
 
 TEMPLATES = [
     {
@@ -97,8 +101,8 @@ DATABASES = {
          'NAME': 'pms_dev_v1',
          'HOST': 'localhost',
          'PORT': '5432',
-         'USER': 'humbingo',
-         'PASSWORD': 'Welcome@1'
+         'USER': 'postgres',
+         'PASSWORD': '123456'
      }
 }
 

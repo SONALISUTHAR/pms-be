@@ -1,6 +1,6 @@
 from django.core.management.base import BaseCommand
-from api.company.model import company
-from api.address.model import address
+from api.Company.model import Company
+from api.Address.model import Address
 from api.Employee.model import Employee
 import uuid
 import random
@@ -12,14 +12,14 @@ class Command(BaseCommand):
     help = 'Seed the database with initial data for Employee model'
 
     def add_arguments(self, parser):
-        parser.add_argument('num_records', type=int, help='The number of employee records to create')
+        parser.add_argument('n', type=int, help='The number of employee records to create')
 
     def handle(self, *args, **kwargs):
-        num_records = kwargs['num_records']
+        n = kwargs['n']
         
         # Ensure there are companies and addresses to reference
         addresses = [
-            address.objects.create(
+            Address.objects.create(
                 id=uuid.uuid4(),
                 address=fake.street_address(),
                 city=fake.city(),
@@ -30,7 +30,7 @@ class Command(BaseCommand):
         ]
 
         companies = [
-            company.objects.create(
+            Company.objects.create(
                 name=fake.company(),
                 address_id=random.choice(addresses),
                 description=fake.catch_phrase(),
@@ -42,7 +42,7 @@ class Command(BaseCommand):
 
         positions = ['Manager', 'Software Engineer', 'Project Leader']
 
-        for _ in range(num_records):
+        for _ in range(n):
             Employee.objects.create(
                 id=uuid.uuid4(),
                 name=fake.name(),
@@ -54,4 +54,4 @@ class Command(BaseCommand):
                 company_name=random.choice(companies)
             )
 
-        self.stdout.write(self.style.SUCCESS(f'Successfully seeded the database with {num_records} employee records'))
+        self.stdout.write(self.style.SUCCESS(f'Successfully seeded the database with {n} employee records'))

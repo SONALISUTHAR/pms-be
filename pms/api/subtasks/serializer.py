@@ -1,6 +1,6 @@
 from rest_framework import serializers
-from api.subtasks.model import subtasks
-class subtasksSerializer(serializers.HyperlinkedModelSerializer):
+from api.Subtasks.model import Subtasks
+class SubtasksSerializer(serializers.HyperlinkedModelSerializer):
     class Meta:
-        model=subtasks
+        model=Subtasks
         fields="__all__"

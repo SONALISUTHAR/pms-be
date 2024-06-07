@@ -1,6 +1,6 @@
 from rest_framework import serializers
-from api.company.model import company
+from api.Company.model import Company
 class CompanySerializer(serializers.HyperlinkedModelSerializer):
     class Meta:
-        model=company
+        model=Company
         fields="__all__"

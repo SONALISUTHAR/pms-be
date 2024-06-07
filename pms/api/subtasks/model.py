@@ -1,8 +1,8 @@
 from django.db import models
-from api.tasks.model import tasks
+from api.Tasks.model import Tasks
 
 import uuid
-class subtasks(models.Model):
+class Subtasks(models.Model):
     id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
     title=models.CharField(max_length=100)
     description=models.CharField(max_length=100)
@@ -12,7 +12,7 @@ class subtasks(models.Model):
     owner=models.CharField(max_length=50)
     assignee=models.CharField(max_length=15)
     comment=models.TextField()
-    tasks=models.ForeignKey(tasks,on_delete=models.CASCADE)
+    tasks=models.ForeignKey(Tasks,on_delete=models.CASCADE, related_name='subtask_task_FK')
 
     def __str__(self):
         return f"{self.title}, {self.status}"
