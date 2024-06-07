@@ -42,7 +42,18 @@ INSTALLED_APPS = [
     'drf_yasg',
     'django_seed',
     'corsheaders',
+    'rest_framework_simplejwt',
 ]
+
+#for pagination
+REST_FRAMEWORK = {
+      'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ),
+
+    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
+    'PAGE_SIZE': 10,  # Adjust this value based on your requirements
+}
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -67,11 +78,7 @@ CORS_ALLOWED_ORIGINS = [
     "http://127.0.0.1:3000",
 ]
 
-#for pagination
-REST_FRAMEWORK = {
-    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
-    'PAGE_SIZE': 10,  # Adjust this value based on your requirements
-}
+
 
 TEMPLATES = [
     {
@@ -105,6 +112,18 @@ DATABASES = {
          'PASSWORD': '123456'
      }
 }
+
+
+# DATABASES = {
+#      'default': {
+#          'ENGINE': 'django.db.backends.postgresql',
+#          'NAME': 'pms_dev',
+#          'HOST': 'localhost',
+#          'PORT': '5432',
+#          'USER': 'pms',
+#          'PASSWORD': 'zxcvbnmIn@511#'
+#      }
+# }
 
 # Password validation
 # https://docs.djangoproject.com/en/5.0/ref/settings/#auth-password-validators
