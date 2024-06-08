@@ -5,9 +5,20 @@ class Project(models.Model):
     id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
     title=models.CharField(max_length=100)
     description=models.CharField(max_length=100)
-    status=models.CharField(max_length=20)
-    tags=models.CharField(max_length=50,choices=(('Departement head','dh'),('manger','manger'),('employee','employee')))
+    TYPE_CHOICES = [
+        ('on_hold', 'on_hold'),
+        ('in_progress', 'in_progress'),
+        ('completed', 'completed'),
+        ('pending', 'pending'),
+        ('cancelled', 'cancelled'),
+        ('approved', 'approved'),
+        ('rejected', 'rejected'),
+    ]
+    status=models.CharField(max_length=20, choices=TYPE_CHOICES)
+    #tags=models.CharField(max_length=50,choices=(('Departement head','dh'),('manger','manger'),('employee','employee')))
     owner_name=models.ForeignKey(Company,on_delete=models.CASCADE, related_name='project_company_FK')
+    priority= models.CharField(max_length=20, choices=(('high','high'),('low','low'),('medium','medium')))
+    due_Date = models.DateField()
 
     def __str__(self):
-        return f"{self.title}, {self.status}"
+        return f"{self.title}"

@@ -1,25 +1,25 @@
-# your_app/management/commands/seed_status.py
-import random
-import string
 from django.core.management.base import BaseCommand
-from api.Status.model import Status
+from api.Status.model import Status  # Adjust the import to match the actual location of your model
+from faker import Faker
+
+fake = Faker()
 
 class Command(BaseCommand):
-    help = 'Seed the database with random status'
+    help = 'Seed the Status model with initial data'
 
     def add_arguments(self, parser):
-        parser.add_argument('n', type=int, help='Indicates the number of status to be created')
+        parser.add_argument('n', type=int, help='Number of Status entries to create')
 
     def handle(self, *args, **kwargs):
         n = kwargs['n']
-        for _ in range(n):
-            Status.objects.create(
-                title=self._generate_random_string(100),
-                description=self._generate_random_string(100),
-                roles=self._generate_random_string(50)
-            )
-        self.stdout.write(self.style.SUCCESS(f'Successfully created {n} status.'))
 
-    def _generate_random_string(self, length):
-        letters = string.ascii_letters + string.digits
-        return ''.join(random.choice(letters) for i in range(length))
+        roles_list = ['Admin', 'User', 'Manager', 'Guest', 'Employee']  # Example roles, adjust as needed
+
+        for _ in range(n):
+            status = Status.objects.create(
+                title=fake.word(),
+                description=fake.sentence(),
+                roles=fake.random.choice(roles_list)
+            )
+
+            self.stdout.write(self.style.SUCCESS(f'Successfully created Status: {status.title}'))

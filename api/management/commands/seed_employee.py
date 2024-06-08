@@ -1,57 +1,54 @@
-from django.core.management.base import BaseCommand
-from api.Company.model import Company
-from api.Address.model import Address
-from api.Employee.model import Employee
-import uuid
-import random
-import faker
 
-fake = faker.Faker()
+from django.core.management.base import BaseCommand
+from api.Employee.model import Employee  # Adjust the import to match the actual location of your model
+from api.Address.model import Address
+from api.Company.model import Company
+import uuid
+from faker import Faker
+import random
+
+fake = Faker()
 
 class Command(BaseCommand):
-    help = 'Seed the database with initial data for Employee model'
+    help = 'Seed the Employee model with initial data'
 
     def add_arguments(self, parser):
-        parser.add_argument('n', type=int, help='The number of employee records to create')
+        parser.add_argument('n', type=int, help='Number of Employee entries to create')
 
     def handle(self, *args, **kwargs):
         n = kwargs['n']
+
+        addresses = list(Address.objects.all())
+        companies = list(Company.objects.all())
+
+        if not addresses:
+            self.stdout.write(self.style.ERROR('No Address instances available.'))
+            return
         
-        # Ensure there are companies and addresses to reference
-        addresses = [
-            Address.objects.create(
-                id=uuid.uuid4(),
-                address=fake.street_address(),
-                city=fake.city(),
-                state=fake.state(),
-                pincode=fake.postcode()
-            )
-            for _ in range(5)
-        ]
+        if not companies:
+            self.stdout.write(self.style.ERROR('No Company instances available.'))
+            return
 
-        companies = [
-            Company.objects.create(
-                name=fake.company(),
-                address_id=random.choice(addresses),
-                description=fake.catch_phrase(),
-                type=random.choice(['IT', 'Non IT', 'OTHER']),
-                owner_name=fake.name()
-            )
-            for _ in range(3)
+        positions = [
+            ('MANAGER', 'Manager'),
+            ('Software Engineer', 'Software Engineer'),
+            ('ProjectLeader', 'Project Leader')
         ]
-
-        positions = ['Manager', 'Software Engineer', 'Project Leader']
 
         for _ in range(n):
-            Employee.objects.create(
-                id=uuid.uuid4(),
+            address = random.choice(addresses)
+            company = random.choice(companies)
+            position = random.choice(positions)
+
+            employee = Employee.objects.create(
+                id=uuid.uuid4(),  # Ensure you generate a proper UUID
                 name=fake.name(),
                 email=fake.email(),
-                address_id=random.choice(addresses),
-                phone=fake.phone_number()[:10],
+                address_id=address,
+                phone=fake.phone_number()[:10],  # Ensure phone number fits the CharField max_length
                 about=fake.text(),
-                position=random.choice(positions),
-                company_name=random.choice(companies)
+                position=position[0],  # Choose the value for the position
+                company_name=company
             )
+            self.stdout.write(self.style.SUCCESS(f'Successfully created Employee: {employee.id}'))
 
-        self.stdout.write(self.style.SUCCESS(f'Successfully seeded the database with {n} employee records'))

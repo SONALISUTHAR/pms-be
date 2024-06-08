@@ -26,8 +26,8 @@ class Command(BaseCommand):
                 id=uuid.uuid4(),
                 title=faker.sentence(nb_words=5),
                 description=faker.text(max_nb_chars=100),
-                tages=faker.word(),
-                employeeId=random.choice(employees)
+                #tages=faker.word(),
+                employee=random.choice(employees)
             )
             comment.save()
 
