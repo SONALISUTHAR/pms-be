@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'django_seed',
     'corsheaders',
     'rest_framework_simplejwt',
+    'django_filters',
 ]
 
 #for pagination

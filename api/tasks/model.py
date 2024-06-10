@@ -7,12 +7,22 @@ class Tasks(models.Model):
     title=models.CharField(max_length=100)
     description=models.CharField(max_length=100)
     project=models.ForeignKey(Project,on_delete=models.CASCADE,related_name='fk_tasks_project')
-    tags=models.CharField(max_length=50,choices=(('coding','coding'),('testing','testing'),('developement','developement')))
+    TAGS_CHOICES =[
+       ('coding','coding'),
+       ('testing','testing'),
+       ('developement','developement'),
+    ]
+    tags=models.CharField(max_length=50,choices=TAGS_CHOICES)
     status=models.ForeignKey(Status,on_delete=models.CASCADE, related_name='task_status_FK')
     owner=models.CharField(max_length=50)
     assignee=models.CharField(max_length=15)
     comment=models.TextField()
-    priority= models.CharField(max_length=20, choices=(('high','high'),('low','low'),('medium','medium')))
+    PRIORITY_CHOICES =[
+        ('high','high'),
+        ('low','low'),
+        ('medium','medium'),
+    ]
+    priority= models.CharField(max_length=20, choices=PRIORITY_CHOICES)
     due_Date = models.DateField()
     
     def __str__(self):
