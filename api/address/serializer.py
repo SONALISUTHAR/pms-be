@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from api.Address.model import Address
-class AddressSerializer(serializers.ModelSerializer):
+class AddressSerializer(serializers.HyperlinkedModelSerializer):
     class Meta:
         model=Address
         fields="__all__"
