@@ -4,16 +4,7 @@ from api.Employee.model import Employee
 
 class Status(models.Model):
     id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
-    STATUS_CHOICES = [
-        ('on_hold', 'on_hold'),
-        ('in_progress', 'in_progress'),
-        ('completed', 'completed'),
-        ('pending', 'pending'),
-        ('cancelled', 'cancelled'),
-        ('approved', 'approved'),
-        ('rejected', 'rejected'),
-    ]
-    title=models.CharField(max_length=100, choices=STATUS_CHOICES)
+    title=models.CharField(max_length=100)
     description=models.CharField(max_length=100)
     roles=models.CharField(max_length=50)
     created_at=models.DateTimeField(auto_now=True)

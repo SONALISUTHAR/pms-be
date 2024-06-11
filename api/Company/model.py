@@ -1,15 +1,27 @@
 from django.db import models
 from api.Address.model import Address
+#from api.Employee.model import Employee
+import uuid
+
 class Company(models.Model):
-    company_id=models.AutoField(primary_key=True)
+    id = models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
     name = models.CharField(max_length=100, unique=True)
-    address_id=models.ForeignKey(Address,on_delete=models.CASCADE, related_name='company_address_FK')
+    address=models.ForeignKey(Address,on_delete=models.CASCADE, related_name='company_address_FK')
     description=models.TextField()
-    type=models.CharField(max_length=100,choices=(('IT','IT'),('Non IT','Non IT'),('OTHER','OTHER')))
-    created_at=models.DateTimeField(auto_now=True)
+    TYPE_CHOICES=[
+         ('IT','IT'),
+         ('Non IT','Non IT'),
+         ('OTHER','OTHER')
+    ]
+    type=models.CharField(max_length=100,choices=TYPE_CHOICES)
     active=models.BooleanField(default=True)
-    update=models.DateTimeField(auto_now=True)
     owner_name=models.CharField(max_length=50)
+    created_at=models.DateTimeField(auto_now=True)
+    updated_at=models.DateTimeField(auto_now=True)
+    # created_by = models.ForeignKey(Employee,on_delete=models.CASCADE, related_name='company_createdBy_employee_FK')
+    # updated_by = models.ForeignKey(Employee,on_delete=models.CASCADE, related_name='company_updatedBy_employee_FK')
+    timestamp = models.DateTimeField(auto_now_add=True)
+    
     
     def __str__(self):
         return self.name
