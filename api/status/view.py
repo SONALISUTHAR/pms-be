@@ -8,7 +8,7 @@ from django_filters.rest_framework import DjangoFilterBackend
 from api.Status.filters import StatusFilter
 
 class StatusViewset(ModelViewSet):
-    queryset = Status.objects.all()
+    queryset = Status.objects.all().order_by("-timestamp")
     serializer_class = StatusSerializer
 
     #filter

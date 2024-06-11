@@ -16,10 +16,10 @@ class Command(BaseCommand):
             'api.management.commands.seed_company',
             'api.management.commands.seed_employee',
             'api.management.commands.seed_comment',
+            'api.management.commands.seed_status',    
             'api.management.commands.seed_project',
-            'api.management.commands.seed_status',
-            'api.management.commands.seed_tasks',
-            'api.management.commands.seed_subtasks', 
+            'api.management.commands.seed_task',
+            'api.management.commands.seed_subtask', 
         ]
 
         for script in seed_scripts:

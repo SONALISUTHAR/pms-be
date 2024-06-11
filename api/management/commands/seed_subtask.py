@@ -6,6 +6,7 @@ from api.Project.model import Project
 import uuid
 from faker import Faker
 import random
+from api.Employee.model import Employee
 
 fake = Faker()
 
@@ -17,6 +18,12 @@ class Command(BaseCommand):
 
     def handle(self, *args, **kwargs):
         n = kwargs['n']
+
+        employees = list(Employee.objects.all())
+
+        if not employees:
+            self.stdout.write(self.style.ERROR('No Employee instances available.'))
+            return
 
         # Ensure there are enough Tasks and Project instances
         tasks = list(Tasks.objects.all())
@@ -46,7 +53,10 @@ class Command(BaseCommand):
                 owner=fake.name(),
                 assignee=fake.first_name()[:15],  # Ensure the assignee name does not exceed 15 characters
                 comment=fake.text(max_nb_chars=200),
-                tasks=task
+                tasks=task,
+                created_by=random.choice(employees),
+                updated_by=random.choice(employees),
+
             )
 
             self.stdout.write(self.style.SUCCESS(f'Successfully created Subtask: {subtask.id}'))

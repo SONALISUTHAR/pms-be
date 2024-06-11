@@ -8,7 +8,7 @@ from django_filters.rest_framework import DjangoFilterBackend
 from api.Project.filters import ProjectFilter
 
 class ProjectViewset(ModelViewSet):
-    queryset = Project.objects.all()
+    queryset = Project.objects.all().order_by("-timestamp")
     serializer_class = ProjectSerializer
 
     #filter

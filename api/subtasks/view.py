@@ -8,7 +8,7 @@ from django_filters.rest_framework import DjangoFilterBackend
 from api.Subtasks.filters import SubtasksFilter
 
 class SubtasksViewset(ModelViewSet):
-    queryset = Subtasks.objects.all()
+    queryset = Subtasks.objects.all().order_by("-timestamp")
     serializer_class = SubtasksSerializer
 
     #filter

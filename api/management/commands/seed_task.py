@@ -5,6 +5,7 @@ from api.Project.model import Project
 from api.Status.model import Status
 from faker import Faker
 import random
+from api.Employee.model import Employee
 
 fake = Faker()
 
@@ -20,6 +21,11 @@ class Command(BaseCommand):
         # Ensure there are enough Project and Status instances
         projects = list(Project.objects.all())
         statuses = list(Status.objects.all())
+        employees = list(Employee.objects.all())
+
+        if not employees:
+            self.stdout.write(self.style.ERROR('No Employee instances available.'))
+            return
 
         if not projects:
             self.stdout.write(self.style.ERROR('No Project instances available.'))
@@ -43,7 +49,9 @@ class Command(BaseCommand):
                 assignee=fake.first_name(),
                 comment=fake.text(max_nb_chars=200),
                 priority=random.choice(['high', 'medium', 'low']),
-                due_Date=fake.future_date(end_date="+30d")
+                due_Date=fake.future_date(end_date="+30d"),
+                created_by=random.choice(employees),
+                updated_by=random.choice(employees),
             )
 
             self.stdout.write(self.style.SUCCESS(f'Successfully created Task: {task.title}'))

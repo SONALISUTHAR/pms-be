@@ -8,7 +8,7 @@ from django_filters.rest_framework import DjangoFilterBackend
 from api.Company.filters import CompanyFilter
 
 class CompanyViewset(ModelViewSet):
-    queryset = Company.objects.all()
+    queryset = Company.objects.all().order_by("-timestamp")
     serializer_class = CompanySerializer
 
     #filter

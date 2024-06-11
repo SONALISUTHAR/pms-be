@@ -1,11 +1,10 @@
-
 from django.core.management.base import BaseCommand
 from api.Employee.model import Employee  # Adjust the import to match the actual location of your model
 from api.Address.model import Address
 from api.Company.model import Company
-import uuid
 from faker import Faker
 import random
+import uuid
 
 fake = Faker()
 
@@ -29,16 +28,10 @@ class Command(BaseCommand):
             self.stdout.write(self.style.ERROR('No Company instances available.'))
             return
 
-        positions = [
-            ('MANAGER', 'Manager'),
-            ('Software Engineer', 'Software Engineer'),
-            ('ProjectLeader', 'Project Leader')
-        ]
-
         for _ in range(n):
             address = random.choice(addresses)
             company = random.choice(companies)
-            position = random.choice(positions)
+            position = random.choice(['Manager', 'Software Engineer', 'Project Leader'])
 
             employee = Employee.objects.create(
                 id=uuid.uuid4(),  # Ensure you generate a proper UUID
@@ -47,8 +40,7 @@ class Command(BaseCommand):
                 address=address,
                 phone=fake.phone_number()[:10],  # Ensure phone number fits the CharField max_length
                 about=fake.text(),
-                position=position[0],  # Choose the value for the position
+                position=position,
                 company_name=company
             )
             self.stdout.write(self.style.SUCCESS(f'Successfully created Employee: {employee.id}'))
-
