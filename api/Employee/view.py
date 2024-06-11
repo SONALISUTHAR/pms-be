@@ -8,7 +8,7 @@ from django_filters.rest_framework import DjangoFilterBackend
 from api.Employee.filters import EmployeeFilter
 
 class EmployeeViewset(ModelViewSet):
-    queryset = Employee.objects.all()
+    queryset = Employee.objects.all().order_by("-timestamp")
     serializer_class = EmployeeSerializer
 
     #filter

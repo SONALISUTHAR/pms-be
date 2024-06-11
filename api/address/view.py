@@ -8,7 +8,7 @@ from django_filters.rest_framework import DjangoFilterBackend
 
 
 class addressViewset(ModelViewSet):
-    queryset = Address.objects.all()
+    queryset = Address.objects.all().order_by("-timestamp")
     serializer_class = AddressSerializer
 
     #filter

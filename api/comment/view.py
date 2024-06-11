@@ -8,7 +8,7 @@ from rest_framework import filters
 from django_filters.rest_framework import DjangoFilterBackend
 
 class commentViewset(ModelViewSet):
-    queryset = Comment.objects.all()
+    queryset = Comment.objects.all().order_by("-timestamp")
     serializer_class = CommentSerializer
 
     #filter
