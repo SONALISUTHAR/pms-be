@@ -12,4 +12,8 @@ class Tasks(models.Model):
     owner=models.CharField(max_length=50)
     assignee=models.CharField(max_length=15)
     comment=models.TextField()
+    priority= models.CharField(max_length=20, choices=(('high','high'),('low','low'),('medium','medium')))
+    due_Date = models.DateField()
     
+    def __str__(self):
+        return f"{self.title}"

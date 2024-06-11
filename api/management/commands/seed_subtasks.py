@@ -1,39 +1,54 @@
-# api/management/commands/seed_subtasks.py
 
-import uuid
 from django.core.management.base import BaseCommand
+from api.Subtasks.model import Subtasks  # Adjust the import to match the actual location of your model
+from api.Tasks.model import Tasks
+from api.Project.model import Project
+import uuid
 from faker import Faker
-from api.Tasks.model import Tasks 
-from api.Subtasks.model import Subtasks 
+import random
+
+fake = Faker()
 
 class Command(BaseCommand):
-    help = 'Seed the database with subtasks'
+    help = 'Seed the Subtasks model with initial data'
 
     def add_arguments(self, parser):
-        parser.add_argument('n', type=int, help='Indicates the number of subtasks to be created')
+        parser.add_argument('n', type=int, help='Number of Subtasks entries to create')
 
     def handle(self, *args, **kwargs):
         n = kwargs['n']
-        fake = Faker()
 
-        task_objects = Tasks.objects.all()
+        # Ensure there are enough Tasks and Project instances
+        tasks = list(Tasks.objects.all())
+        projects = list(Project.objects.all())
 
-        if not task_objects.exists():
-            self.stdout.write(self.style.ERROR('No tasks found in the database.'))
+        if not tasks:
+            self.stdout.write(self.style.ERROR('No Tasks instances available.'))
+            return
+        
+        if not projects:
+            self.stdout.write(self.style.ERROR('No Project instances available.'))
             return
 
+        tags_choices = ['ontrack', 'offtrack', 'hold', 'done']
+
         for _ in range(n):
-            task = fake.random_element(elements=task_objects)
+            task = random.choice(tasks)
+            project = random.choice(projects)
+
             subtask = Subtasks.objects.create(
                 id=uuid.uuid4(),
                 title=fake.sentence(nb_words=3),
                 description=fake.text(max_nb_chars=100),
-                project=fake.word(),
-                tags=fake.random_element(elements=['ontrack', 'offtrack', 'hold', 'done']),
-                status=fake.word(),
+                project=project,
+                status=fake.random_element(elements=['Pending', 'Ongoing', 'Completed']),
+                #status=fake.word(ext_word_list=['pending', 'in_progress', 'completed', 'on_hold']),
                 owner=fake.name(),
-                assignee=fake.user_name(),
+                assignee=fake.first_name()[:15],  # Ensure the assignee name does not exceed 15 characters
                 comment=fake.text(max_nb_chars=200),
                 tasks=task
             )
-            self.stdout.write(self.style.SUCCESS(f'Subtask "{subtask.title}" created.'))
+
+            self.stdout.write(self.style.SUCCESS(f'Successfully created Subtask: {subtask.id}'))
+
+

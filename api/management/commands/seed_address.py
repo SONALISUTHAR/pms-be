@@ -1,26 +1,26 @@
-# your_app/management/commands/seed_address.py
-import random
-import string
+
 from django.core.management.base import BaseCommand
-from api.Address.model import Address
+from api.Address.model import Address  # Adjust the import to match the actual location of your model
+import uuid
+from faker import Faker
+
+fake = Faker()
 
 class Command(BaseCommand):
-    help = 'Seed the database with random address'
+    help = 'Seed the Address model with initial data'
 
     def add_arguments(self, parser):
-        parser.add_argument('n', type=int, help='Indicates the number of addresses to be created')
+        parser.add_argument('n', type=int, help='Number of Address entries to create')
 
     def handle(self, *args, **kwargs):
         n = kwargs['n']
-        for _ in range(n):
-            Address.objects.create(
-                address=self._generate_random_string(50),
-                city=self._generate_random_string(20),
-                state=self._generate_random_string(20),
-                pincode=random.randint(10000, 99999)
-            )
-        self.stdout.write(self.style.SUCCESS(f'Successfully created {n} addresses.'))
 
-    def _generate_random_string(self, length):
-        letters = string.ascii_letters + string.digits
-        return ''.join(random.choice(letters) for i in range(length))
+        for _ in range(n):
+            address = Address.objects.create(
+                id=uuid.uuid4(),  # Ensure you generate a proper UUID
+                address=fake.street_address(),
+                city=fake.city(),
+                state=fake.state(),
+                pincode=fake.postcode()
+            )
+            self.stdout.write(self.style.SUCCESS(f'Successfully created Address: {address.id}'))

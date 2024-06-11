@@ -5,6 +5,8 @@ from django.core.management.base import BaseCommand
 from api.Company.model import Company as co 
 from api.Project.model import Project as pd  
 from faker import Faker
+import random
+from datetime import date, timedelta
 
 class Command(BaseCommand):
     help = 'Seed the database with projects'
@@ -29,7 +31,13 @@ class Command(BaseCommand):
                 title=fake.sentence(nb_words=3),
                 description=fake.text(max_nb_chars=100),
                 status=fake.random_element(elements=['Pending', 'Ongoing', 'Completed']),
-                tags=fake.random_element(elements=[('Departement head', 'dh'), ('manager', 'manager'), ('employee', 'employee')]),
-                owner_name=company
+                #tags=fake.random_element(elements=[('Departement head', 'dh'), ('manager', 'manager'), ('employee', 'employee')]),
+                owner_name=company,
+                priority = fake.random_element(elements=['high', 'low', 'medium']),
+                due_Date = date.today() + timedelta(days=random.randint(15, 60)),
             )
             self.stdout.write(self.style.SUCCESS(f'Project "{project.title}" created.'))
+
+
+
+    
