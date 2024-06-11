@@ -6,7 +6,7 @@ class Employee(models.Model):
     id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
     name=models.CharField(max_length=100,unique=True)
     email=models.EmailField(max_length=50)
-    address_id=models.ForeignKey(Address,on_delete=models.CASCADE, related_name='employee_address_fk')
+    address=models.ForeignKey(Address,on_delete=models.CASCADE, related_name='employee_address_fk')
     phone=models.CharField(max_length=10)
     about=models.TextField()
     position=models.CharField(max_length=50,choices=(('MANNGER','MANGER'),('Software Engineer','Sd'),('ProjectLeader','pd')))

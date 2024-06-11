@@ -44,7 +44,7 @@ class Command(BaseCommand):
                 id=uuid.uuid4(),  # Ensure you generate a proper UUID
                 name=fake.name(),
                 email=fake.email(),
-                address_id=address,
+                address=address,
                 phone=fake.phone_number()[:10],  # Ensure phone number fits the CharField max_length
                 about=fake.text(),
                 position=position[0],  # Choose the value for the position
