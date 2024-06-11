@@ -8,7 +8,7 @@ from django_filters.rest_framework import DjangoFilterBackend
 from api.User.filters import UserFilter
 
 class UserViewset(ModelViewSet):
-    queryset = User.objects.all().order_by("-timestamp")
+    queryset = User.objects.all()
     serializer_class = UserSerializer
 
     #filter

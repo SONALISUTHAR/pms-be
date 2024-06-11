@@ -1,6 +1,8 @@
 from django.core.management.base import BaseCommand
 from api.Status.model import Status  # Adjust the import to match the actual location of your model
 from faker import Faker
+from api.Employee.model import Employee
+import random
 
 fake = Faker()
 
@@ -12,6 +14,11 @@ class Command(BaseCommand):
 
     def handle(self, *args, **kwargs):
         n = kwargs['n']
+        employees = list(Employee.objects.all())
+
+        if not employees:
+             self.stdout.write(self.style.ERROR('No Employee instances available.'))
+             return
 
         roles_list = ['Admin', 'User', 'Manager', 'Guest', 'Employee']  # Example roles, adjust as needed
 
@@ -19,7 +26,9 @@ class Command(BaseCommand):
             status = Status.objects.create(
                 title=fake.word(),
                 description=fake.sentence(),
-                roles=fake.random.choice(roles_list)
+                roles=fake.random.choice(roles_list),
+                created_by=random.choice(employees),
+                updated_by=random.choice(employees),
             )
 
             self.stdout.write(self.style.SUCCESS(f'Successfully created Status: {status.title}'))

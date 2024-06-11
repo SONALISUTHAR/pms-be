@@ -1,12 +1,13 @@
-# api/management/commands/seed_projects.py
-
-import uuid
 from django.core.management.base import BaseCommand
-from api.Company.model import Company as co 
-from api.Project.model import Project as pd  
+from api.Company.model import Company
+from api.Project.model import Project
+from api.Status.model import Status  # Assuming you have a Status model defined
 from faker import Faker
 import random
 from datetime import date, timedelta
+from api.Employee.model import Employee
+
+fake = Faker()
 
 class Command(BaseCommand):
     help = 'Seed the database with projects'
@@ -16,28 +17,35 @@ class Command(BaseCommand):
 
     def handle(self, *args, **kwargs):
         n = kwargs['n']
-        fake = Faker()
 
-        companies = co.objects.all()
+        employees = list(Employee.objects.all())
+        companies = list(Company.objects.all())
+        statuses = list(Status.objects.all())  # Assuming Status model is properly defined
 
-        if not companies.exists():
+        if not companies:
             self.stdout.write(self.style.ERROR('No companies found in the database.'))
             return
+        
+        if not statuses:
+            self.stdout.write(self.style.ERROR('No statuses found in the database.'))
+            return
+        
+        if not employees:
+             self.stdout.write(self.style.ERROR('No Employee instances available.'))
+             return
 
         for _ in range(n):
-            company = fake.random_element(elements=companies)
-            project = pd.objects.create(
-                id=uuid.uuid4(),
+            company = random.choice(companies)
+            status = random.choice(statuses)
+
+            project = Project.objects.create(
                 title=fake.sentence(nb_words=3),
                 description=fake.text(max_nb_chars=100),
-                status=fake.random_element(elements=['Pending', 'Ongoing', 'Completed']),
-                #tags=fake.random_element(elements=[('Departement head', 'dh'), ('manager', 'manager'), ('employee', 'employee')]),
-                owner_name=company,
-                priority = fake.random_element(elements=['high', 'low', 'medium']),
-                due_Date = date.today() + timedelta(days=random.randint(15, 60)),
+                status=status,
+                owner_name=company,  # Corrected field name to match the Project model
+                priority=fake.random_element(elements=['high', 'low', 'medium']),
+                due_Date=date.today() + timedelta(days=random.randint(15, 60)),  # Corrected field name to match the Project model
+                created_by=random.choice(employees),
+                updated_by=random.choice(employees),
             )
             self.stdout.write(self.style.SUCCESS(f'Project "{project.title}" created.'))
-
-
-
-    
