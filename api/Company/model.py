@@ -8,14 +8,16 @@ class Company(models.Model):
     name = models.CharField(max_length=100, unique=True)
     address=models.ForeignKey(Address,on_delete=models.CASCADE, related_name='company_address_FK')
     description=models.TextField()
-    TYPE_CHOICES=[
-         ('IT','IT'),
-         ('Non IT','Non IT'),
-         ('OTHER','OTHER')
-    ]
-    type=models.CharField(max_length=100,choices=TYPE_CHOICES)
+    # TYPE_CHOICES=[
+    #      ('IT','IT'),
+    #      ('Non IT','Non IT'),
+    #      ('OTHER','OTHER')
+    # ]
+    type=models.CharField(max_length=100)
     active=models.BooleanField(default=True)
-    owner_name=models.CharField(max_length=50)
+    contact_person=models.CharField(max_length=255)
+    contact_phone=models.CharField(max_length=15)
+    contact_email=models.EmailField(max_length=50)
     created_at=models.DateTimeField(auto_now=True)
     updated_at=models.DateTimeField(auto_now=True)
     # created_by = models.ForeignKey(Employee,on_delete=models.CASCADE, related_name='company_createdBy_employee_FK')

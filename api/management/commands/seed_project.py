@@ -42,8 +42,8 @@ class Command(BaseCommand):
                 title=fake.sentence(nb_words=3),
                 description=fake.text(max_nb_chars=100),
                 status=status,
-                owner_name=company,  # Corrected field name to match the Project model
-                priority=fake.random_element(elements=['high', 'low', 'medium']),
+                company_name=company,  # Corrected field name to match the Project model
+                priority=fake.random_element(elements=['high', 'low', 'medium', 'highest']),
                 due_Date=date.today() + timedelta(days=random.randint(15, 60)),  # Corrected field name to match the Project model
                 created_by=random.choice(employees),
                 updated_by=random.choice(employees),

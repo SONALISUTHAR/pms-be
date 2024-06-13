@@ -1,6 +1,6 @@
 
 from django.core.management.base import BaseCommand
-from api.Tasks.model import Tasks  # Adjust the import to match the actual location of your model
+from api.Tasks.model import Tasks 
 from api.Project.model import Project
 from api.Status.model import Status
 from faker import Faker
@@ -45,8 +45,8 @@ class Command(BaseCommand):
                 project=project,
                 tags=random.choice(['coding', 'testing', 'development']),
                 status=status,
-                owner=fake.name(),
-                assignee=fake.first_name(),
+                owner=random.choice(employees),
+                assignee=random.choice(employees),
                 comment=fake.text(max_nb_chars=200),
                 priority=random.choice(['high', 'medium', 'low']),
                 due_Date=fake.future_date(end_date="+30d"),
