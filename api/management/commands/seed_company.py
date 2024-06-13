@@ -35,7 +35,7 @@ class Command(BaseCommand):
             # created_by = random.choice(employees)
             # updated_by = random.choice(employees)
             company_id = uuid.uuid4()
-
+            contact_phone = fake.phone_number()
             company = Company.objects.create(
                 id=company_id,
                 name=fake.company(),
@@ -43,7 +43,9 @@ class Command(BaseCommand):
                 description=fake.text(max_nb_chars=200),
                 type=random.choice(company_types),
                 active=random.choice([True, False]),
-                owner_name=fake.name(),
+                contact_person=fake.name(), 
+                contact_phone = contact_phone[:15],
+                contact_email=fake.email(), 
                 created_at=fake.date_time_this_year(),
                 updated_at=fake.date_time_this_year(),
                 # created_by=created_by,

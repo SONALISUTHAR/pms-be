@@ -2,6 +2,7 @@ from django.db import models
 from api.Tasks.model import Tasks
 from api.Project.model import Project
 from api.Employee.model import Employee
+from api.Status.model import Status
 import uuid
 
 class Subtasks(models.Model):
@@ -9,20 +10,19 @@ class Subtasks(models.Model):
     title=models.CharField(max_length=100)
     description=models.CharField(max_length=100)
     project=models.ForeignKey(Project,on_delete=models.CASCADE, related_name='subtask_project_FK')
-    TYPE_CHOICES = [
-        ('on_hold', 'on_hold'),
-        ('in_progress', 'in_progress'),
-        ('completed', 'completed'),
-        ('pending', 'pending'),
-        ('cancelled', 'cancelled'),
-        ('approved', 'approved'),
-        ('rejected', 'rejected'),
-    ]
-    status=models.CharField(max_length=50,choices=TYPE_CHOICES)
-    #status=models.CharField(max_length=100)
-    owner=models.CharField(max_length=50)
-    assignee=models.CharField(max_length=15)
-    comment=models.TextField()
+    # TYPE_CHOICES = [
+    #     ('on_hold', 'on_hold'),
+    #     ('in_progress', 'in_progress'),
+    #     ('completed', 'completed'),
+    #     ('pending', 'pending'),
+    #     ('cancelled', 'cancelled'),
+    #     ('approved', 'approved'),
+    #     ('rejected', 'rejected'),
+    # ]
+    status=models.ForeignKey(Status,on_delete=models.CASCADE, related_name='subtask_Status_FK')
+    owner=models.ForeignKey(Employee,on_delete=models.CASCADE, related_name='subtask_owner_employee_FK')
+    assignee=models.ForeignKey(Employee,on_delete=models.CASCADE, related_name='subtask_assign_employee_FK')
+    # comment=models.TextField()
     tasks=models.ForeignKey(Tasks,on_delete=models.CASCADE, related_name='subtask_task_FK')
     created_at=models.DateTimeField(auto_now=True)
     updated_at=models.DateTimeField(auto_now=True)

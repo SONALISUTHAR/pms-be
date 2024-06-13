@@ -6,7 +6,7 @@ class Status(models.Model):
     id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
     title=models.CharField(max_length=100)
     description=models.CharField(max_length=100)
-    roles=models.CharField(max_length=50)
+    # roles=models.CharField(max_length=50)
     created_at=models.DateTimeField(auto_now=True)
     updated_at=models.DateTimeField(auto_now=True)
     created_by = models.ForeignKey(Employee,on_delete=models.CASCADE, related_name='status_createdBy_employee_FK')

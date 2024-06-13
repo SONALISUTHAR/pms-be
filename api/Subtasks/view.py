@@ -14,5 +14,5 @@ class SubtasksViewset(ModelViewSet):
     #filter
     filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
     filterset_class = SubtasksFilter
-    search_fields = ['title', 'description', 'owner', 'assignee', 'comment']
-    ordering_fields = ['title', 'status', 'owner', 'assignee']
+    search_fields = ['title', 'description']
+    ordering_fields = ['title']

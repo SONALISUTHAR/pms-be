@@ -14,5 +14,5 @@ class commentViewset(ModelViewSet):
     #filter
     filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
     filterset_class = CommentFilter
-    search_fields = ['title', 'description', 'employee__name']
-    ordering_fields = ['title', 'description', 'employee__name']
+    search_fields = ['title', 'description',]
+    ordering_fields = ['title', 'description',]

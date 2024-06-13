@@ -14,5 +14,5 @@ class TasksViewset(ModelViewSet):
     #filter
     filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
     filterset_class = TasksFilter
-    search_fields = ['title', 'description', 'owner', 'assignee', 'comment']
-    ordering_fields = ['title', 'owner', 'assignee', 'priority', 'due_Date']
+    search_fields = ['title', 'description', 'comment']
+    ordering_fields = ['title', 'priority', 'due_Date']

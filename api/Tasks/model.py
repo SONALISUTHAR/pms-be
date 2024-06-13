@@ -16,8 +16,8 @@ class Tasks(models.Model):
     ]
     tags=models.CharField(max_length=50,choices=TAGS_CHOICES)
     status=models.ForeignKey(Status,on_delete=models.CASCADE, related_name='task_status_FK')
-    owner=models.CharField(max_length=50)
-    assignee=models.CharField(max_length=15)
+    owner=models.ForeignKey(Employee,on_delete=models.CASCADE, related_name='task_owner_employee_FK')
+    assignee=models.ForeignKey(Employee,on_delete=models.CASCADE, related_name='task_assign_employee_FK')
     comment=models.TextField()
     PRIORITY_CHOICES =[
         ('high','high'),
@@ -28,8 +28,8 @@ class Tasks(models.Model):
     due_Date = models.DateField()
     created_at=models.DateTimeField(auto_now=True)
     updated_at=models.DateTimeField(auto_now=True)
-    created_by = models.ForeignKey(Employee,on_delete=models.CASCADE, related_name='attendance_createdBy_employee_FK')
-    updated_by = models.ForeignKey(Employee,on_delete=models.CASCADE, related_name='attendance_updatedBy_employee_FK')
+    created_by = models.ForeignKey(Employee,on_delete=models.CASCADE, related_name='task_createdBy_employee_FK')
+    updated_by = models.ForeignKey(Employee,on_delete=models.CASCADE, related_name='task_updatedBy_employee_FK')
     timestamp = models.DateTimeField(auto_now_add=True)
     
     def __str__(self):

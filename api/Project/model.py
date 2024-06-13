@@ -19,11 +19,12 @@ class Project(models.Model):
     # ]
     status=models.ForeignKey(Status,on_delete=models.CASCADE, related_name='project_status_FK')
     #tags=models.CharField(max_length=50,choices=(('Departement head','dh'),('manger','manger'),('employee','employee')))
-    owner_name=models.ForeignKey(Company,on_delete=models.CASCADE, related_name='project_company_FK')
+    company_name=models.ForeignKey(Company,on_delete=models.CASCADE, related_name='project_company_FK')
     PRIORITY_CHOICES =[
         ('high','high'),
         ('low','low'),
         ('medium','medium'),
+        ('highest','highest'),
     ]
     priority= models.CharField(max_length=20, choices=PRIORITY_CHOICES)
     due_Date = models.DateField()

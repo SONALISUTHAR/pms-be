@@ -14,5 +14,5 @@ class StatusViewset(ModelViewSet):
     #filter
     filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
     filterset_class = StatusFilter
-    search_fields = ['title', 'description', 'roles']
-    ordering_fields = ['title', 'description', 'roles']
+    search_fields = ['title', 'description']
+    ordering_fields = ['title', 'description']
