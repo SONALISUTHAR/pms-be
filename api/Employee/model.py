@@ -11,15 +11,6 @@ class Employee(models.Model):
     address=models.ForeignKey(Address,on_delete=models.CASCADE, related_name='employee_address_fk')
     phone=models.CharField(max_length=10)
     about=models.TextField()
-    # POSITION_CHOICE=[
-    #     ('MANNGER','MANGER'),
-    #     ('Software Engineer','Software Engineer'),
-    #     ('ProjectLeader','ProjectLeader'),
-    #     ('Human Resources Manager','HR'),
-    #     ('Accountant','Accountant'),
-    #     ('Graphic Designer','Graphic Designer'),
-    #     ('Administrative Assistant','Administrative Assistant')
-    # ]
     position=models.ForeignKey(Position, on_delete=models.CASCADE, related_name='employee_position_fk')
     company_name = models.ForeignKey(Company, on_delete=models.CASCADE, related_name='employee_company_fk')
     created_at=models.DateTimeField(auto_now=True)
