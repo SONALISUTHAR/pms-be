@@ -9,7 +9,7 @@ class Project(models.Model):
     title=models.CharField(max_length=100)
     description=models.CharField(max_length=100, null=True, blank=True)
     status=models.ForeignKey(Status,on_delete=models.CASCADE, related_name='project_status_FK')
-    company_name=models.ForeignKey(Company,on_delete=models.CASCADE, related_name='project_company_FK')
+    company=models.ForeignKey(Company,on_delete=models.CASCADE, related_name='project_company_FK')
     PRIORITY_CHOICES =[
         ('high','high'),
         ('low','low'),

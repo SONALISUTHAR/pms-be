@@ -12,7 +12,7 @@ class Employee(models.Model):
     phone=models.CharField(max_length=10)
     about=models.TextField()
     position=models.ForeignKey(Position, on_delete=models.CASCADE, related_name='employee_position_fk')
-    company_name = models.ForeignKey(Company, on_delete=models.CASCADE, related_name='employee_company_fk')
+    company = models.ForeignKey(Company, on_delete=models.CASCADE, related_name='employee_company_fk')
     created_at=models.DateTimeField(auto_now=True)
     updated_at=models.DateTimeField(auto_now=True)
     timestamp = models.DateTimeField(auto_now_add=True)

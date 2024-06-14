@@ -47,6 +47,6 @@ class Command(BaseCommand):
                 phone=fake.phone_number()[:10],  # Ensure phone number fits the CharField max_length
                 about=fake.text(),
                 position=position,
-                company_name=company
+                company=company
             )
             self.stdout.write(self.style.SUCCESS(f'Successfully created Employee: {employee.id}'))
