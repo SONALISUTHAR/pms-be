@@ -12,7 +12,7 @@ class Tasks(models.Model):
     TAGS_CHOICES =[
        ('coding','coding'),
        ('testing','testing'),
-       ('developement','developement'),
+       ('development','development'),
     ]
     tags=models.CharField(max_length=50,choices=TAGS_CHOICES)
     status=models.ForeignKey(Status,on_delete=models.CASCADE, related_name='task_status_FK')

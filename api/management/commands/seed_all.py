@@ -14,6 +14,9 @@ class Command(BaseCommand):
             'api.management.commands.seed_user',
             'api.management.commands.seed_address',
             'api.management.commands.seed_company',
+
+            'api.management.commands.seed_position',
+
             'api.management.commands.seed_employee',
             
             'api.management.commands.seed_status',    

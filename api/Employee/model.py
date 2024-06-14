@@ -1,6 +1,7 @@
 from django.db import models
 from api.Company.model import Company
 from api.Address.model import Address
+from api.Position.model import Position
 import uuid
 
 class Employee(models.Model):
@@ -19,7 +20,7 @@ class Employee(models.Model):
     #     ('Graphic Designer','Graphic Designer'),
     #     ('Administrative Assistant','Administrative Assistant')
     # ]
-    position=models.CharField(max_length=50)
+    position=models.ForeignKey(Position, on_delete=models.CASCADE, related_name='employee_position_fk')
     company_name = models.ForeignKey(Company, on_delete=models.CASCADE, related_name='employee_company_fk')
     created_at=models.DateTimeField(auto_now=True)
     updated_at=models.DateTimeField(auto_now=True)
