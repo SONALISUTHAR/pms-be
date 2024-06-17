@@ -1,6 +1,6 @@
 from django.core.management.base import BaseCommand
-from api.Subtasks.model import Subtasks 
-from api.Tasks.model import Tasks
+from api.Subtasks.model import Subtask
+from api.Tasks.model import Task
 from api.Project.model import Project
 import uuid
 from faker import Faker
@@ -20,7 +20,7 @@ class Command(BaseCommand):
         n = kwargs['n']
 
         employees = list(Employee.objects.all())
-        tasks = list(Tasks.objects.all())
+        tasks = list(Task.objects.all())
         projects = list(Project.objects.all())
         statuses = list(Status.objects.all())
 
@@ -48,7 +48,7 @@ class Command(BaseCommand):
             status = random.choice(statuses)
            
 
-            subtask = Subtasks.objects.create(
+            subtask = Subtask.objects.create(
                 id=uuid.uuid4(),
                 title=fake.sentence(nb_words=3),
                 description=fake.text(max_nb_chars=100),

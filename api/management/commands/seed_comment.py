@@ -1,8 +1,8 @@
 from django.core.management.base import BaseCommand
 from api.Comment.model import Comment
 from api.Employee.model import Employee 
-from api.Tasks.model import Tasks
-from api.Subtasks.model import Subtasks
+from api.Tasks.model import Task
+from api.Subtasks.model import Subtask
 from faker import Faker
 import random
 import uuid
@@ -19,8 +19,8 @@ class Command(BaseCommand):
         n = kwargs['n']
 
         employees = list(Employee.objects.all())
-        tasks = list(Tasks.objects.all())
-        subtasks = list(Subtasks.objects.all())
+        tasks = list(Task.objects.all())
+        subtasks = list(Subtask.objects.all())
 
 
         if not employees:

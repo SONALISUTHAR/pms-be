@@ -26,6 +26,7 @@ from api.Address import view as addressView
 from api.Subtasks import view as subtasksView
 from api.User import view as userView
 from api.Position import view as positionView
+from api.Role import view as roleView
 
 from rest_framework import routers
 from rest_framework import permissions
@@ -34,6 +35,7 @@ from drf_yasg import openapi
 
 router=routers.DefaultRouter()
 router.register(r'user',userView.UserViewset),
+router.register(r'role',roleView.RoleViewset),
 router.register(r'address',addressView.AddressViewset),
 router.register(r'company',companyView.CompanyViewset),
 router.register(r'position',positionView.PositionViewset),

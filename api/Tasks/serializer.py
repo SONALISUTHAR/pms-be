@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from api.Tasks.model import Tasks
+from api.Tasks.model import Task
 class TasksSerializer(serializers.ModelSerializer):
 
     project_title = serializers.SerializerMethodField()
@@ -10,7 +10,7 @@ class TasksSerializer(serializers.ModelSerializer):
     employee = serializers.SerializerMethodField()
 
     class Meta:
-        model=Tasks
+        model=Task
         #fields="__all__"
         fields=[
             'id',

@@ -1,5 +1,5 @@
 from rest_framework.viewsets import ModelViewSet
-from api.Subtasks.model import Subtasks
+from api.Subtasks.model import Subtask
 from api.Subtasks.serializer import SubtasksSerializer
 
 #filter
@@ -8,7 +8,7 @@ from django_filters.rest_framework import DjangoFilterBackend
 from api.Subtasks.filters import SubtasksFilter
 
 class SubtasksViewset(ModelViewSet):
-    queryset = Subtasks.objects.all().order_by("-timestamp")
+    queryset = Subtask.objects.all().order_by("-timestamp")
     serializer_class = SubtasksSerializer
 
     #filter

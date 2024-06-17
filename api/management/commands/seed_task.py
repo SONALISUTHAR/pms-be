@@ -1,6 +1,6 @@
 
 from django.core.management.base import BaseCommand
-from api.Tasks.model import Tasks 
+from api.Tasks.model import Task
 from api.Project.model import Project
 from api.Status.model import Status
 from faker import Faker
@@ -39,7 +39,7 @@ class Command(BaseCommand):
             project = random.choice(projects)
             status = random.choice(statuses)
 
-            task = Tasks.objects.create(
+            task = Task.objects.create(
                 title=fake.sentence(nb_words=3),
                 description=fake.text(max_nb_chars=100),
                 project=project,
