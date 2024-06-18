@@ -1,5 +1,5 @@
 import django_filters
-from api.Subtasks.model import Subtasks
+from api.Subtasks.model import Subtask
 
 class SubtasksFilter(django_filters.FilterSet):
     title = django_filters.CharFilter(lookup_expr='icontains')
@@ -10,5 +10,5 @@ class SubtasksFilter(django_filters.FilterSet):
     # comment = django_filters.CharFilter(lookup_expr='icontains')
 
     class Meta:
-        model = Subtasks
+        model = Subtask
         fields = ['title', 'description']

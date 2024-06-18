@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from api.Subtasks.model import Subtasks
+from api.Subtasks.model import Subtask
 class SubtasksSerializer(serializers.ModelSerializer):
 
     employee_name = serializers.SerializerMethodField()
@@ -12,7 +12,7 @@ class SubtasksSerializer(serializers.ModelSerializer):
 
 
     class Meta:
-        model=Subtasks
+        model=Subtask
         #fields="__all__"
         fields=[
              'id',
