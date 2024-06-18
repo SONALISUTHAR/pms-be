@@ -15,7 +15,7 @@ class ProjectViewset(ModelViewSet):
     filterset_fields = {
         'status': ['exact'],
         'priority': ['exact'],
-        'company_name': ['exact'],
+        'company': ['exact'],
         'created_by': ['exact'],
         'updated_by': ['exact'],
     }

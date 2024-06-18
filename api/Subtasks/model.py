@@ -8,21 +8,11 @@ import uuid
 class Subtasks(models.Model):
     id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
     title=models.CharField(max_length=100)
-    description=models.CharField(max_length=100)
+    description=models.CharField(max_length=100, null=True, blank=True)
     project=models.ForeignKey(Project,on_delete=models.CASCADE, related_name='subtask_project_FK')
-    # TYPE_CHOICES = [
-    #     ('on_hold', 'on_hold'),
-    #     ('in_progress', 'in_progress'),
-    #     ('completed', 'completed'),
-    #     ('pending', 'pending'),
-    #     ('cancelled', 'cancelled'),
-    #     ('approved', 'approved'),
-    #     ('rejected', 'rejected'),
-    # ]
     status=models.ForeignKey(Status,on_delete=models.CASCADE, related_name='subtask_Status_FK')
     owner=models.ForeignKey(Employee,on_delete=models.CASCADE, related_name='subtask_owner_employee_FK')
     assignee=models.ForeignKey(Employee,on_delete=models.CASCADE, related_name='subtask_assign_employee_FK')
-    # comment=models.TextField()
     tasks=models.ForeignKey(Tasks,on_delete=models.CASCADE, related_name='subtask_task_FK')
     created_at=models.DateTimeField(auto_now=True)
     updated_at=models.DateTimeField(auto_now=True)

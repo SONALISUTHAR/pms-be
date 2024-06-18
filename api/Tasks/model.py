@@ -7,12 +7,12 @@ from api.Employee.model import Employee
 class Tasks(models.Model):
     id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
     title=models.CharField(max_length=100)
-    description=models.CharField(max_length=100)
+    description=models.CharField(max_length=100, null=True, blank=True)
     project=models.ForeignKey(Project,on_delete=models.CASCADE,related_name='fk_tasks_project')
     TAGS_CHOICES =[
        ('coding','coding'),
        ('testing','testing'),
-       ('developement','developement'),
+       ('development','development'),
     ]
     tags=models.CharField(max_length=50,choices=TAGS_CHOICES)
     status=models.ForeignKey(Status,on_delete=models.CASCADE, related_name='task_status_FK')

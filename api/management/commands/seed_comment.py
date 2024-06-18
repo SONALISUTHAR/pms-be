@@ -1,8 +1,8 @@
 from django.core.management.base import BaseCommand
 from api.Comment.model import Comment
 from api.Employee.model import Employee 
-from api.Project.model import Project
 from api.Tasks.model import Tasks
+from api.Subtasks.model import Subtasks
 from faker import Faker
 import random
 import uuid
@@ -19,30 +19,30 @@ class Command(BaseCommand):
         n = kwargs['n']
 
         employees = list(Employee.objects.all())
-        projects = list(Project.objects.all())
         tasks = list(Tasks.objects.all())
+        subtasks = list(Subtasks.objects.all())
 
 
         if not employees:
             self.stdout.write(self.style.ERROR('No Employee instances available.'))
             return
         
-        if not projects:
-            self.stdout.write(self.style.ERROR('No project instances available.'))
-            return
-        
         if not tasks:
             self.stdout.write(self.style.ERROR('No task instances available.'))
             return
+        
+        if not subtasks:
+            self.stdout.write(self.style.ERROR('No subtask instances available.'))
+            return
+        
 
         for _ in range(n):
             comment = Comment.objects.create(
                 id=uuid.uuid4(),
                 title=fake.sentence(nb_words=5),
                 description=fake.text(max_nb_chars=100),
-                # employee=random.choice(employees),
-                task = random.choice(projects),
-                subtask = random.choice(tasks),
+                task = random.choice(tasks),
+                subtask = random.choice(subtasks),
                 created_at=fake.date_time_this_decade(),
                 updated_at=fake.date_time_this_decade(),
                 created_by=random.choice(employees),

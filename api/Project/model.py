@@ -7,19 +7,9 @@ from api.Status.model import Status
 class Project(models.Model):
     id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
     title=models.CharField(max_length=100)
-    description=models.CharField(max_length=100)
-    # TYPE_CHOICES = [
-    #     ('on_hold', 'on_hold'),
-    #     ('in_progress', 'in_progress'),
-    #     ('completed', 'completed'),
-    #     ('pending', 'pending'),
-    #     ('cancelled', 'cancelled'),
-    #     ('approved', 'approved'),
-    #     ('rejected', 'rejected'),
-    # ]
+    description=models.CharField(max_length=100, null=True, blank=True)
     status=models.ForeignKey(Status,on_delete=models.CASCADE, related_name='project_status_FK')
-    #tags=models.CharField(max_length=50,choices=(('Departement head','dh'),('manger','manger'),('employee','employee')))
-    company_name=models.ForeignKey(Company,on_delete=models.CASCADE, related_name='project_company_FK')
+    company=models.ForeignKey(Company,on_delete=models.CASCADE, related_name='project_company_FK')
     PRIORITY_CHOICES =[
         ('high','high'),
         ('low','low'),

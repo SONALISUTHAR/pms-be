@@ -25,21 +25,27 @@ from api.Comment import view as commentView
 from api.Address import view as addressView 
 from api.Subtasks import view as subtasksView
 from api.User import view as userView
+from api.Position import view as positionView
+
 from rest_framework import routers
 from rest_framework import permissions
 from drf_yasg.views import get_schema_view
 from drf_yasg import openapi
 
 router=routers.DefaultRouter()
+router.register(r'user',userView.UserViewset),
+router.register(r'address',addressView.AddressViewset),
 router.register(r'company',companyView.CompanyViewset),
+router.register(r'position',positionView.PositionViewset),
 router.register(r'employee',employeeView.EmployeeViewset),
+router.register(r'status',statusView.StatusViewset),
 router.register(r'project',projectView.ProjectViewset),
 router.register(r'task',tasksView.TasksViewset),
-router.register(r'status',statusView.StatusViewset),
-router.register(r'comment',commentView.commentViewset),
-router.register(r'address',addressView.addressViewset),
 router.register(r'subtask',subtasksView.SubtasksViewset),
-router.register(r'user',userView.UserViewset),
+router.register(r'comment',commentView.CommentViewset),
+
+
+
 
 
 
