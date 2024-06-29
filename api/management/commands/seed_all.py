@@ -21,6 +21,9 @@ class Command(BaseCommand):
             
             'api.management.commands.seed_status',    
             'api.management.commands.seed_project',
+
+
+            'api.management.commands.seed_team',
             'api.management.commands.seed_task',
             'api.management.commands.seed_subtask', 
             
