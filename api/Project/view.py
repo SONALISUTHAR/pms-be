@@ -15,8 +15,5 @@ class ProjectViewset(ModelViewSet):
     filterset_fields = {
         'title': ['exact'],
         'description': ['exact'],
-        'project': ['exact'],
-        'created_by': ['exact'],
-        'updated_by': ['exact'],
     }
     search_fields = ['title', 'description']
