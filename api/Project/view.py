@@ -2,7 +2,7 @@ from rest_framework.viewsets import ModelViewSet
 from api.Project.model import Project
 from api.Project.serializer import ProjectSerializer
 
-# #filter
+#filter
 from rest_framework import filters
 from django_filters.rest_framework import DjangoFilterBackend
 
@@ -13,9 +13,9 @@ class ProjectViewset(ModelViewSet):
     #filter
     filter_backends = [DjangoFilterBackend, filters.SearchFilter]
     filterset_fields = {
-        'status': ['exact'],
-        'priority': ['exact'],
-        'company': ['exact'],
+        'title': ['exact'],
+        'description': ['exact'],
+        'project': ['exact'],
         'created_by': ['exact'],
         'updated_by': ['exact'],
     }

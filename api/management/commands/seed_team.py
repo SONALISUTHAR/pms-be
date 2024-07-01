@@ -1,0 +1,44 @@
+# api/management/commands/create_team_records.py
+
+from django.core.management.base import BaseCommand
+from django.utils import timezone
+from api.Employee.model import Employee
+from api.Project.model import Project
+from api.Team.model import Team
+from faker import Faker
+import random
+
+class Command(BaseCommand):
+    help = 'Create n number of Team records'
+
+    def add_arguments(self, parser):
+        parser.add_argument('n', type=int, help='Indicates the number of teams to be created')
+
+    def handle(self, *args, **kwargs):
+        n = kwargs['n']
+        faker = Faker()
+
+        employees = Employee.objects.all()
+        projects = Project.objects.all()
+
+        for _ in range(n):
+            title = faker.job()
+            description = faker.text()
+            project = random.choice(projects)
+            created_by = random.choice(employees)
+            updated_by = random.choice(employees)
+
+            team = Team.objects.create(
+                title=title,
+                description=description,
+                project=project,
+                created_by=created_by,
+                updated_by=updated_by,
+                created_at=timezone.now(),
+                updated_at=timezone.now(),
+            )
+
+            # Adding random employees to the team
+            team.employees.set(random.sample(list(employees), random.randint(1, 5)))
+
+            self.stdout.write(self.style.SUCCESS(f'Team "{team.title}" created successfully'))

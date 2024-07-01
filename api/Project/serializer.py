@@ -18,6 +18,7 @@ class ProjectSerializer(serializers.ModelSerializer):
             'status_title',
             'company',
             'company_name',
+            'start_date',
             'priority',
             'due_Date',
             'created_at',
@@ -27,7 +28,6 @@ class ProjectSerializer(serializers.ModelSerializer):
             'updated_by',
             'employee',
             'timestamp'
-
         ]
 
     def get_status_title(self, obj):

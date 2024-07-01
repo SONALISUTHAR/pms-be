@@ -1,0 +1,57 @@
+from rest_framework import serializers
+from api.Team.model import Team
+
+class TeamSerializer(serializers.ModelSerializer):
+
+    project_title = serializers.SerializerMethodField()
+    employee_name = serializers.SerializerMethodField()
+    employee = serializers.SerializerMethodField()
+    employees_name = serializers.SerializerMethodField(method_name='get_employees_name', read_only=True)
+
+    class Meta:
+        model = Team
+        fields = [
+            'id',
+            'title',
+            'description',
+            'project',
+            'project_title',
+            'employees',
+            'employees_name',
+            'created_at',
+            'updated_at',
+            'created_by',
+            'employee_name',
+            'updated_by',
+            'employee',
+        ]
+
+    def create(self, validated_data):
+        employees_data = validated_data.pop('employees', [])
+        team = Team.objects.create(**validated_data)
+        team.employees.set(employees_data)
+        return team
+
+    def update(self, instance, validated_data):
+        employees_data = validated_data.pop('employees', [])
+        instance = super().update(instance, validated_data)
+        instance.employees.set(employees_data)
+        return instance
+
+    def get_project_title(self, obj):
+        if obj.project:
+            return obj.project.title
+        return None
+
+    def get_employee_name(self, obj):
+        if obj.created_by:
+            return obj.created_by.name
+        return None
+
+    def get_employee(self, obj):
+        if obj.updated_by:
+            return obj.updated_by.name
+        return None
+
+    def get_employees_name(self, obj):
+        return [employee.name for employee in obj.employees.all()]
