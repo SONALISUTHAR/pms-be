@@ -4,8 +4,8 @@ from api.Team.model import Team
 class TeamSerializer(serializers.ModelSerializer):
 
     project_title = serializers.SerializerMethodField()
-    employee_name = serializers.SerializerMethodField()
-    employee = serializers.SerializerMethodField()
+    created_by_employee = serializers.SerializerMethodField()
+    updated_by_employee = serializers.SerializerMethodField()
     employees_name = serializers.SerializerMethodField(method_name='get_employees_name', read_only=True)
 
     class Meta:
@@ -21,9 +21,9 @@ class TeamSerializer(serializers.ModelSerializer):
             'created_at',
             'updated_at',
             'created_by',
-            'employee_name',
+            'created_by_employee',
             'updated_by',
-            'employee',
+            'updated_by_employee',
         ]
 
     def create(self, validated_data):
@@ -43,12 +43,12 @@ class TeamSerializer(serializers.ModelSerializer):
             return obj.project.title
         return None
 
-    def get_employee_name(self, obj):
+    def get_created_by_employee(self, obj):
         if obj.created_by:
             return obj.created_by.name
         return None
 
-    def get_employee(self, obj):
+    def get_updated_by_employee(self, obj):
         if obj.updated_by:
             return obj.updated_by.name
         return None

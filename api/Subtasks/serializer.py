@@ -2,8 +2,8 @@ from rest_framework import serializers
 from api.Subtasks.model import Subtask
 class SubtasksSerializer(serializers.ModelSerializer):
 
-    employee_name = serializers.SerializerMethodField()
-    employee = serializers.SerializerMethodField()
+    created_by_employee = serializers.SerializerMethodField()
+    updated_by_employee = serializers.SerializerMethodField()
     task_title = serializers.SerializerMethodField()
     project_title = serializers.SerializerMethodField()
     status_title = serializers.SerializerMethodField()
@@ -31,28 +31,24 @@ class SubtasksSerializer(serializers.ModelSerializer):
             'created_at',
             'updated_at',
             'created_by',
-            'employee_name',
+            'created_by_employee',
             'updated_by',
-            'employee',
+            'updated_by_employee',
             'timestamp'
         ]
 
 
-    def get_employee_name(self, obj):
+    def get_created_by_employee(self, obj):
         if obj.created_by:
             return obj.created_by.name
         return
-    def get_employee(self, obj):
+    def get_updated_by_employee(self, obj):
         if obj.updated_by:
             return obj.updated_by.name
         return
     def get_task_title(self, obj):
         if obj.tasks:
             return obj.tasks.title
-        return
-    def get_status_title(self, obj):
-        if obj.status:
-            return obj.status.title
         return
     def get_project_title(self, obj):
         if obj.project:

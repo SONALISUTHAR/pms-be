@@ -2,8 +2,8 @@ from rest_framework import serializers
 from api.Comment.model import Comment
 class CommentSerializer(serializers.ModelSerializer):
 
-    employee_name = serializers.SerializerMethodField()
-    employee = serializers.SerializerMethodField()
+    created_by_employee = serializers.SerializerMethodField()
+    updated_by_employee = serializers.SerializerMethodField()
     task_title = serializers.SerializerMethodField()
     subtask_title = serializers.SerializerMethodField()
 
@@ -22,18 +22,18 @@ class CommentSerializer(serializers.ModelSerializer):
             'created_at',
             'updated_at',
             'created_by',
-            'employee_name',
+            'created_by_employee',
             'updated_by',
-            'employee',
+            'updated_by_employee',
             'timestamp'
         ]
 
 
-    def get_employee_name(self, obj):
+    def get_created_by_employee(self, obj):
         if obj.created_by:
             return obj.created_by.name
         return
-    def get_employee(self, obj):
+    def get_updated_by_employee(self, obj):
         if obj.updated_by:
             return obj.updated_by.name
         return

@@ -27,11 +27,9 @@ class EmployeeSerializer(serializers.ModelSerializer):
             'timestamp'
         ]
 
-
-
     def get_address_title(self, obj):
         if obj.address:
-            return obj.address.address  # Replace 'address' with the actual field name you want to include
+            return obj.address.address
         return 
     def get_position_title(self, obj):
         if obj.position:
