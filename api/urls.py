@@ -13,6 +13,7 @@ from api.User import view as userView
 from api.Position import view as positionView
 from api.Role import view as roleView
 from api.Team import view as teamView
+from .views import get_project_data
 
 from rest_framework import routers
 from rest_framework import permissions
@@ -52,5 +53,5 @@ urlpatterns = [
     path('',include(router.urls)),
     path('swagger/', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
     path('redoc/', schema_view.with_ui('redoc', cache_timeout=0), name='schema-redoc'),
-
+    path('getProjectData/<uuid:project_id>/', get_project_data, name='project-task-subtask'),
 ]
