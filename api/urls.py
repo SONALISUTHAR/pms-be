@@ -13,6 +13,7 @@ from api.User import view as userView
 from api.Position import view as positionView
 from api.Role import view as roleView
 from api.Team import view as teamView
+from api.Permission import view as permissionView
 from .views import get_project_data
 
 from rest_framework import routers
@@ -33,6 +34,7 @@ router.register(r'team',teamView.TeamViewset),
 router.register(r'task',tasksView.TasksViewset),
 router.register(r'subtask',subtasksView.SubtasksViewset),
 router.register(r'comment',commentView.CommentViewset),
+router.register(r'permission',permissionView.PermissionViewset),
 
 
 # Create a schema view for drf-yasg
