@@ -7,6 +7,7 @@ class TeamSerializer(serializers.ModelSerializer):
     created_by_employee = serializers.SerializerMethodField()
     updated_by_employee = serializers.SerializerMethodField()
     employees_name = serializers.SerializerMethodField(method_name='get_employees_name', read_only=True)
+    leader_name = serializers.SerializerMethodField()
 
     class Meta:
         model = Team
@@ -16,6 +17,8 @@ class TeamSerializer(serializers.ModelSerializer):
             'description',
             'project',
             'project_title',
+            'leader',
+            'leader_name',
             'employees',
             'employees_name',
             'created_at',
@@ -55,3 +58,8 @@ class TeamSerializer(serializers.ModelSerializer):
 
     def get_employees_name(self, obj):
         return [employee.name for employee in obj.employees.all()]
+    
+    def get_leader_name(self, obj):
+        if obj.leader:
+            return obj.leader.name
+        return None

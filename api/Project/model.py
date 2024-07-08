@@ -8,6 +8,7 @@ class Project(models.Model):
     id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
     title=models.CharField(max_length=100)
     description=models.CharField(max_length=100, null=True, blank=True)
+    manager = models.ForeignKey(Employee,on_delete=models.CASCADE, related_name='project_employee_FK')
     status=models.ForeignKey(Status,on_delete=models.CASCADE, related_name='project_status_FK')
     company=models.ForeignKey(Company,on_delete=models.CASCADE, related_name='project_company_FK')
     start_date= models.DateField()
