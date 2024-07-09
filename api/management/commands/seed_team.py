@@ -25,6 +25,7 @@ class Command(BaseCommand):
             title = faker.job()
             description = faker.text()
             project = random.choice(projects)
+            leader = random.choice(employees)
             created_by = random.choice(employees)
             updated_by = random.choice(employees)
 
@@ -32,6 +33,7 @@ class Command(BaseCommand):
                 title=title,
                 description=description,
                 project=project,
+                leader = leader,
                 created_by=created_by,
                 updated_by=updated_by,
                 created_at=timezone.now(),
@@ -39,6 +41,7 @@ class Command(BaseCommand):
             )
 
             # Adding random employees to the team
-            team.employees.set(random.sample(list(employees), random.randint(1, 5)))
+            sample_size = random.randint(1, min(5, len(employees)))
+            team.employees.set(random.sample(list(employees), sample_size))
 
             self.stdout.write(self.style.SUCCESS(f'Team "{team.title}" created successfully'))

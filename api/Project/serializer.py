@@ -4,8 +4,9 @@ class ProjectSerializer(serializers.ModelSerializer):
 
     status_title = serializers.SerializerMethodField()
     company_name = serializers.SerializerMethodField()
-    employee_name = serializers.SerializerMethodField()
-    employee = serializers.SerializerMethodField()
+    created_by_employee = serializers.SerializerMethodField()
+    updated_by_employee = serializers.SerializerMethodField()
+    manager_name = serializers.SerializerMethodField()
 
     class Meta:
         model=Project
@@ -14,6 +15,8 @@ class ProjectSerializer(serializers.ModelSerializer):
             'id',
             'title',
             'description',
+            'manager',
+            'manager_name',
             'status',
             'status_title',
             'company',
@@ -24,9 +27,9 @@ class ProjectSerializer(serializers.ModelSerializer):
             'created_at',
             'updated_at',
             'created_by',
-            'employee_name',
+            'created_by_employee',
             'updated_by',
-            'employee',
+            'updated_by_employee',
             'timestamp'
         ]
 
@@ -38,11 +41,15 @@ class ProjectSerializer(serializers.ModelSerializer):
         if obj.company:
             return obj.company.name
         return
-    def get_employee_name(self, obj):
+    def get_created_by_employee(self, obj):
         if obj.created_by:
             return obj.created_by.name
         return
-    def get_employee(self, obj):
+    def get_updated_by_employee(self, obj):
         if obj.updated_by:
             return obj.updated_by.name
+        return
+    def get_manager_name(self, obj):
+        if obj.manager:
+            return obj.manager.name
         return

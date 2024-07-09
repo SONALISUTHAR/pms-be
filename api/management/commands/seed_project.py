@@ -41,6 +41,7 @@ class Command(BaseCommand):
             project = Project.objects.create(
                 title=fake.sentence(nb_words=3),
                 description=fake.text(max_nb_chars=100),
+                manager=random.choice(employees),
                 status=status,
                 company=company,
                 start_date=date.today(),
