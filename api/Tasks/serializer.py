@@ -1,18 +1,18 @@
 from rest_framework import serializers
 from api.Tasks.model import Task
-class TasksSerializer(serializers.ModelSerializer):
 
+class TasksSerializer(serializers.ModelSerializer):
     project_title = serializers.SerializerMethodField()
     status_title = serializers.SerializerMethodField()
     owner_name = serializers.SerializerMethodField()
     assignee_name = serializers.SerializerMethodField()
     created_by_employee = serializers.SerializerMethodField()
     updated_by_employee = serializers.SerializerMethodField()
+    team_title = serializers.SerializerMethodField()
 
     class Meta:
-        model=Task
-        #fields="__all__"
-        fields=[
+        model = Task
+        fields = [
             'id',
             'title',
             'description',
@@ -25,6 +25,8 @@ class TasksSerializer(serializers.ModelSerializer):
             'owner_name',
             'assignee',
             'assignee_name',
+            'team',
+            'team_title',
             'comment',
             'priority',
             'due_Date',
@@ -37,28 +39,23 @@ class TasksSerializer(serializers.ModelSerializer):
             'timestamp'
         ]
 
-
     def get_project_title(self, obj):
-        if obj.project:
-            return obj.project.title
-        return
+        return obj.project.title if obj.project else None
+
     def get_status_title(self, obj):
-        if obj.status:
-            return obj.status.title
-        return
+        return obj.status.title if obj.status else None
+
     def get_owner_name(self, obj):
-        if obj.owner:
-            return obj.owner.name
-        return
+        return obj.owner.name if obj.owner else None
+
     def get_assignee_name(self, obj):
-        if obj.assignee:
-            return obj.assignee.name
-        return
+        return obj.assignee.name if obj.assignee else None
+
     def get_created_by_employee(self, obj):
-        if obj.created_by:
-            return obj.created_by.name
-        return
+        return obj.created_by.name if obj.created_by else None
+
     def get_updated_by_employee(self, obj):
-        if obj.updated_by:
-            return obj.updated_by.name
-        return
+        return obj.updated_by.name if obj.updated_by else None
+
+    def get_team_title(self, obj):
+        return obj.team.title if obj.team else None

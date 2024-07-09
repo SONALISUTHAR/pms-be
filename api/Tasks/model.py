@@ -1,8 +1,10 @@
 from django.db import models
 from api.Project.model import Project
 from api.Status.model import Status
-import uuid
 from api.Employee.model import Employee
+from api.Team.model import Team
+import uuid
+
 
 class Task(models.Model):
     id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
@@ -18,6 +20,7 @@ class Task(models.Model):
     status=models.ForeignKey(Status,on_delete=models.CASCADE, related_name='task_status_FK')
     owner=models.ForeignKey(Employee,on_delete=models.CASCADE, related_name='task_owner_employee_FK')
     assignee=models.ForeignKey(Employee,on_delete=models.CASCADE, related_name='task_assign_employee_FK')
+    team = models.ForeignKey(Team, on_delete=models.CASCADE, related_name='task_team_FK')
     comment=models.TextField()
     PRIORITY_CHOICES =[
         ('high','high'),
