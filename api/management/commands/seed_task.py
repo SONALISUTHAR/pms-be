@@ -6,6 +6,7 @@ from api.Status.model import Status
 from faker import Faker
 import random
 from api.Employee.model import Employee
+from api.Team.model import Team
 
 fake = Faker()
 
@@ -22,6 +23,7 @@ class Command(BaseCommand):
         projects = list(Project.objects.all())
         statuses = list(Status.objects.all())
         employees = list(Employee.objects.all())
+        teams = list(Team.objects.all())
 
         if not employees:
             self.stdout.write(self.style.ERROR('No Employee instances available.'))
@@ -33,6 +35,10 @@ class Command(BaseCommand):
         
         if not statuses:
             self.stdout.write(self.style.ERROR('No Status instances available.'))
+            return
+        
+        if not teams:
+            self.stdout.write(self.style.ERROR('No team instances available.'))
             return
 
         for _ in range(n):
@@ -47,6 +53,7 @@ class Command(BaseCommand):
                 status=status,
                 owner=random.choice(employees),
                 assignee=random.choice(employees),
+                team = random.choice(teams),
                 comment=fake.text(max_nb_chars=200),
                 priority=random.choice(['high', 'medium', 'low']),
                 due_Date=fake.future_date(end_date="+30d"),
