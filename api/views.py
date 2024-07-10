@@ -16,6 +16,7 @@ def get_project_data(request, project_id):
         project_data = {
             'id': project.id,
             'title': project.title,
+            'manager':project.manager.name,
             'description': project.description,
             'status_title': project.status.title if project.status else None,
             'priority': project.priority,
@@ -33,6 +34,8 @@ def get_project_data(request, project_id):
                 'description': task.description,
                 'tags': task.tags,
                 'status_title': task.status.title if task.status else None,
+                'assignee':task.assignee.name,
+                'team': task.team,
                 'priority': task.priority,
                 'due_Date': task.due_Date,
                 'comment': task.comment,
@@ -51,6 +54,7 @@ def get_project_data(request, project_id):
                     'description': subtask.description,
                     'status_title': subtask.status.title if subtask.status else None,
                     'task_title': subtask.tasks.title,
+                    'assignee_name':subtask.assignee.name,
                 }
                 subtasks_list.append(subtask_dict)
             subtask_data[str(task.id)] = subtasks_list
