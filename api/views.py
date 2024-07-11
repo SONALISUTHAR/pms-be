@@ -34,8 +34,8 @@ def get_project_data(request, project_id):
                 'description': task.description,
                 'tags': task.tags,
                 'status_title': task.status.title if task.status else None,
-                'assignee':task.assignee.name,
-                'team': task.team.title,
+                'assignee_name':task.assignee.name,
+                'team_title': task.team.title,
                 'priority': task.priority,
                 'due_Date': task.due_Date,
                 'comment': task.comment,
@@ -53,11 +53,11 @@ def get_project_data(request, project_id):
                     'id': subtask.id,
                     'title': subtask.title,
                     'description': subtask.description,
-                    'status': subtask.status.title if subtask.status else None,
-                    'tasks': subtask.tasks.title,
-                    'assignee':subtask.assignee.name,
-                    'owner':subtask.owner.name,
-                    'project':subtask.project.title
+                    'status_title': subtask.status.title if subtask.status else None,
+                    'task_title': subtask.tasks.title,
+                    'assignee_name':subtask.assignee.name,
+                    'owner_name':subtask.owner.name,
+                    'project_title':subtask.project.title
 
                 }
                 subtasks_list.append(subtask_dict)
@@ -90,16 +90,16 @@ def get_task_data(request, task_id):
             'title': task.title,
             'description': task.description,
             'tags': task.tags,
-            'status': task.status.title if task.status else None,
-            'assignee': task.assignee.name if task.assignee else None,
-            'team': task.team.title if task.team else None,
+            'status_title': task.status.title if task.status else None,
+            'assignee_name': task.assignee.name if task.assignee else None,
+            'team_title': task.team.title if task.team else None,
             'priority': task.priority,
             'due_Date': task.due_Date,
             'comment': task.comment,
-            'project': task.project.title,
-            'owner': task.owner.name,
-            'created_by': task.created_by.name,
-            'updated_by': task.updated_by.name,
+            'project_title': task.project.title,
+            'owner_name': task.owner.name,
+            'created_by_employee': task.created_by.name,
+            'updated_by_employee': task.updated_by.name,
         }
 
         # Fetch subtasks related to the specific task
@@ -110,13 +110,13 @@ def get_task_data(request, task_id):
                 'id': subtask.id,
                 'title': subtask.title,
                 'description': subtask.description,
-                'status': subtask.status.title if subtask.status else None,
-                'tasks': subtask.tasks.title if subtask.tasks else None,
-                'assignee': subtask.assignee.name if subtask.assignee else None,
-                'owner': subtask.owner.name if subtask.owner else None,
-                'project': subtask.project.title if subtask.project else None,
-                'created_by': subtask.created_by.name if subtask.created_by else None,
-                'updated_by': subtask.updated_by.name if subtask.updated_by else None,
+                'status_title': subtask.status.title if subtask.status else None,
+                'task_title': subtask.tasks.title if subtask.tasks else None,
+                'assignee_name': subtask.assignee.name if subtask.assignee else None,
+                'owner_name': subtask.owner.name if subtask.owner else None,
+                'project_title': subtask.project.title if subtask.project else None,
+                'created_by_employee': subtask.created_by.name if subtask.created_by else None,
+                'updated_by_employee': subtask.updated_by.name if subtask.updated_by else None,
             }
             sub_task_data.append(subtask_dict)
 
