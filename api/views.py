@@ -35,10 +35,11 @@ def get_project_data(request, project_id):
                 'tags': task.tags,
                 'status_title': task.status.title if task.status else None,
                 'assignee':task.assignee.name,
-                'team': task.team,
+                'team': task.team.title,
                 'priority': task.priority,
                 'due_Date': task.due_Date,
                 'comment': task.comment,
+                'owner': task.owner.name,
             }
             task_data.append(task_dict)
 
@@ -52,9 +53,12 @@ def get_project_data(request, project_id):
                     'id': subtask.id,
                     'title': subtask.title,
                     'description': subtask.description,
-                    'status_title': subtask.status.title if subtask.status else None,
-                    'task_title': subtask.tasks.title,
-                    'assignee_name':subtask.assignee.name,
+                    'status': subtask.status.title if subtask.status else None,
+                    'tasks': subtask.tasks.title,
+                    'assignee':subtask.assignee.name,
+                    'owner':subtask.owner.name,
+                    'project':subtask.project.title
+
                 }
                 subtasks_list.append(subtask_dict)
             subtask_data[str(task.id)] = subtasks_list
@@ -69,3 +73,61 @@ def get_project_data(request, project_id):
         return Response(response_data, status=status.HTTP_200_OK)
     except Project.DoesNotExist:
         return Response({'error': 'Project not found'}, status=status.HTTP_404_NOT_FOUND)
+    
+
+
+
+
+
+
+@api_view(['GET'])
+def get_task_data(request, task_id):
+    try:
+        # Fetch the task
+        task = Task.objects.get(id=task_id)
+        task_data = {
+            'id': task.id,
+            'title': task.title,
+            'description': task.description,
+            'tags': task.tags,
+            'status': task.status.title if task.status else None,
+            'assignee': task.assignee.name if task.assignee else None,
+            'team': task.team.title if task.team else None,
+            'priority': task.priority,
+            'due_Date': task.due_Date,
+            'comment': task.comment,
+            'project': task.project.title,
+            'owner': task.owner.name,
+            'created_by': task.created_by.name,
+            'updated_by': task.updated_by.name,
+        }
+
+        # Fetch subtasks related to the specific task
+        sub_tasks = Subtask.objects.filter(tasks=task)
+        sub_task_data = []
+        for subtask in sub_tasks:
+            subtask_dict = {
+                'id': subtask.id,
+                'title': subtask.title,
+                'description': subtask.description,
+                'status': subtask.status.title if subtask.status else None,
+                'tasks': subtask.tasks.title if subtask.tasks else None,
+                'assignee': subtask.assignee.name if subtask.assignee else None,
+                'owner': subtask.owner.name if subtask.owner else None,
+                'project': subtask.project.title if subtask.project else None,
+                'created_by': subtask.created_by.name if subtask.created_by else None,
+                'updated_by': subtask.updated_by.name if subtask.updated_by else None,
+            }
+            sub_task_data.append(subtask_dict)
+
+        # Combine the data
+        response_data = {
+            'task': task_data,
+            'subtasks': sub_task_data
+        }
+
+        return Response(response_data, status=status.HTTP_200_OK)
+    except Task.DoesNotExist:
+        return Response({'error': 'task not found'}, status=status.HTTP_404_NOT_FOUND)
+
+
