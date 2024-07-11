@@ -11,6 +11,13 @@ class SubtasksViewset(ModelViewSet):
     queryset = Subtask.objects.all().order_by("-timestamp")
     serializer_class = SubtasksSerializer
 
+    # def get_queryset(self):
+    #     queryset = super().get_queryset()
+    #     task_id = self.request.query_params.get('tasks')
+    #     if task_id:
+    #         queryset = queryset.filter(task_id=task_id)
+    #     return queryset
+
     #filter
     filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
     filterset_class = SubtasksFilter

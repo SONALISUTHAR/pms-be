@@ -14,4 +14,4 @@ class EmployeeViewset(ModelViewSet):
 
     #filter
     filter_backends = [SearchFilter]
-    search_fields = ['name', 'email', 'position']
+    search_fields = ['name', 'email']
