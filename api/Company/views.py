@@ -14,5 +14,5 @@ class CompanyViewset(ModelViewSet):
     #filter
     filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
     filterset_class = CompanyFilter
-    search_fields = ['name', 'description', 'owner_name']
+    search_fields = ['name', 'description', 'contact_person']
     ordering_fields = ['name', 'type', 'created_at']
