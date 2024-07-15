@@ -4,6 +4,7 @@ from rest_framework import status
 from api.Project.model import Project
 from api.Tasks.model import Task
 from api.Subtasks.model import Subtask
+from api.Team.model import Team
 from api.Project.serializer import ProjectSerializer
 from api.Tasks.serializer import TasksSerializer
 from api.Subtasks.serializer import SubtasksSerializer
@@ -75,11 +76,6 @@ def get_project_data(request, project_id):
         return Response({'error': 'Project not found'}, status=status.HTTP_404_NOT_FOUND)
     
 
-
-
-
-
-
 @api_view(['GET'])
 def get_task_data(request, task_id):
     try:
@@ -129,5 +125,42 @@ def get_task_data(request, task_id):
         return Response(response_data, status=status.HTTP_200_OK)
     except Task.DoesNotExist:
         return Response({'error': 'task not found'}, status=status.HTTP_404_NOT_FOUND)
+    
+
+
+@api_view(['GET'])
+def get_employee_by_project_id(request, project_id):
+    try:
+        # Fetch the project
+        project = Project.objects.get(id=project_id)
+        
+        # Fetch teams associated with the project
+        teams = Team.objects.filter(project=project)
+        
+        # Collect employees from these teams
+        employee_set = set()
+        for team in teams:
+            for employee in team.employees.all():
+                employee_set.add(employee)
+        
+        # Serialize the employee data
+        employee_data = [{
+            'id': employee.id,
+            'name': employee.name,
+            'email': employee.email,
+            'address': employee.address.id,
+            'phone': employee.phone,
+            'about': employee.about,
+            'position': employee.position.id,
+            'company': employee.company.id,
+            'created_at': employee.created_at,
+            'updated_at': employee.updated_at
+        } for employee in employee_set]
+
+        return Response({'employees': employee_data}, status=status.HTTP_200_OK)
+    
+    except Project.DoesNotExist:
+        return Response({'error': 'Project not found'}, status=status.HTTP_404_NOT_FOUND)
+
 
 
