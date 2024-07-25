@@ -19,7 +19,8 @@ from django.urls import path,include
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path('api/v1/',include('api.urls')),
+    path('api/v1/',include('api.urls')), #api app
     path('auth/',include('auth.urls')),
     path('api-auth/',include('rest_framework.urls',namespace='rest_framework')), # it will show login on top-right corner of api, in which user doesnot need to be staff or admin
+    path('api/', include('notifications.urls')), #notification app
 ]
