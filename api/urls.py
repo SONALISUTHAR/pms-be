@@ -60,5 +60,5 @@ urlpatterns = [
     path('getTaskData/<uuid:task_id>/', get_task_data, name='task-subtask'),
     path('getEmployeeByProjectId/<uuid:project_id>/',get_employee_by_project_id, name='getEmployeeByProjectId'),
     path('projectCompletion/<uuid:project_id>/', ProjectCompletionView.as_view(), name='projectCompletion'),
-    path('TaskCompletion/<uuid:task_id>/', TaskProgressView.as_view(), name='TaskCompletion'),
+    path('taskCompletion/<uuid:task_id>/', TaskProgressView.as_view(), name='TaskCompletion'),
 ]
