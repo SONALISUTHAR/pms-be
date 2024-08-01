@@ -8,6 +8,7 @@ from api.Team.model import Team
 from api.Project.serializer import ProjectSerializer
 from api.Tasks.serializer import TasksSerializer
 from api.Subtasks.serializer import SubtasksSerializer
+from api.Employee.serializer import EmployeeSerializer
 
 @api_view(['GET'])
 def get_project_data(request, project_id):
@@ -161,6 +162,17 @@ def get_employee_by_project_id(request, project_id):
     
     except Project.DoesNotExist:
         return Response({'error': 'Project not found'}, status=status.HTTP_404_NOT_FOUND)
+    
+
+@api_view(['GET'])
+def teamMembers(request, team_id):
+    try:
+        team = Team.objects.get(pk=team_id)
+        employees = team.employees.all()
+        serializer = EmployeeSerializer(employees, many=True)
+        return Response(serializer.data)
+    except Team.DoesNotExist:
+        return Response(status=404)
 
 
 

@@ -7,3 +7,13 @@ class ApiConfig(AppConfig):
 
     def ready(self):
         import api.Project.signal
+        import api.Address.model
+        import api.Comment.model
+        import api.Company.model
+        import api.Employee.model
+        import api.Position.model
+        import api.Project.model
+        import api.Status.model
+        import api.Subtasks.model
+        import api.Tasks.model
+        import api.Team.model

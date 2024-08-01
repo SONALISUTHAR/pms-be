@@ -21,9 +21,11 @@ class Command(BaseCommand):
              return
 
         #roles_list = ['Admin', 'User', 'Manager', 'Guest', 'Employee']
+        # Define the list of titles
+        titles = ["TODO", "InProgress", "Block", "Done", "Complete"]
         for _ in range(n):
             status = Status.objects.create(
-                title=fake.word(),
+                title=random.choice(titles),
                 description=fake.sentence(),
                 # roles=fake.random.choice(roles_list),
                 created_by=random.choice(employees),
