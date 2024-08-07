@@ -2,8 +2,8 @@ from rest_framework import serializers
 from api.Status.model import Status
 class StatusSerializer(serializers.ModelSerializer):
 
-    created_by_employee = serializers.SerializerMethodField()
-    updated_by_employee = serializers.SerializerMethodField()
+    created_by_user = serializers.SerializerMethodField()
+    updated_by_user = serializers.SerializerMethodField()
 
     class Meta:
         model=Status
@@ -15,17 +15,17 @@ class StatusSerializer(serializers.ModelSerializer):
             'created_at',
             'updated_at',
             'created_by',
-            'created_by_employee',
+            'created_by_user',
             'updated_by',
-            'updated_by_employee',
+            'updated_by_user',
             'timestamp'
         ]
 
-    def get_created_by_employee(self, obj):
+    def get_created_by_user(self, obj):
         if obj.created_by:
-            return obj.created_by.name
+            return obj.created_by.first_name
         return
-    def get_updated_by_employee(self, obj):
+    def get_updated_by_user(self, obj):
         if obj.updated_by:
-            return obj.updated_by.name
+            return obj.updated_by.first_name
         return

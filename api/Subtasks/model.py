@@ -3,6 +3,7 @@ from api.Tasks.model import Task
 from api.Project.model import Project
 from api.Employee.model import Employee
 from api.Status.model import Status
+from django.contrib.auth.models import User
 import uuid
 
 class Subtask(models.Model):
@@ -16,8 +17,8 @@ class Subtask(models.Model):
     tasks=models.ForeignKey(Task,on_delete=models.CASCADE, related_name='subtask_task_FK')
     created_at=models.DateTimeField(auto_now=True)
     updated_at=models.DateTimeField(auto_now=True)
-    created_by = models.ForeignKey(Employee,on_delete=models.CASCADE, related_name='subtask_createdBy_employee_FK')
-    updated_by = models.ForeignKey(Employee,on_delete=models.CASCADE, related_name='subtask_updatedBy_employee_FK')
+    created_by = models.ForeignKey(User,on_delete=models.CASCADE, related_name='subtask_createdBy_employee_FK')
+    updated_by = models.ForeignKey(User,on_delete=models.CASCADE, related_name='subtask_updatedBy_employee_FK')
     timestamp = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):

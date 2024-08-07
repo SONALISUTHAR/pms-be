@@ -5,6 +5,7 @@ from django.utils import timezone
 from api.Employee.model import Employee
 from api.Project.model import Project
 from api.Team.model import Team
+from django.contrib.auth.models import User
 from faker import Faker
 import random
 
@@ -20,14 +21,16 @@ class Command(BaseCommand):
 
         employees = Employee.objects.all()
         projects = Project.objects.all()
+        users = User.objects.all()
 
         for _ in range(n):
             title = faker.job()
             description = faker.text()
             project = random.choice(projects)
             leader = random.choice(employees)
-            created_by = random.choice(employees)
-            updated_by = random.choice(employees)
+            created_by = random.choice(users)
+            updated_by = random.choice(users)
+
 
             team = Team.objects.create(
                 title=title,

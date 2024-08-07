@@ -95,8 +95,8 @@ def get_task_data(request, task_id):
             'comment': task.comment,
             'project_title': task.project.title,
             'owner_name': task.owner.name,
-            'created_by_employee': task.created_by.name,
-            'updated_by_employee': task.updated_by.name,
+            'created_by_employee': task.created_by.first_name,
+            'updated_by_employee': task.updated_by.first_name,
         }
 
         # Fetch subtasks related to the specific task
@@ -112,8 +112,8 @@ def get_task_data(request, task_id):
                 'assignee_name': subtask.assignee.name if subtask.assignee else None,
                 'owner_name': subtask.owner.name if subtask.owner else None,
                 'project_title': subtask.project.title if subtask.project else None,
-                'created_by_employee': subtask.created_by.name if subtask.created_by else None,
-                'updated_by_employee': subtask.updated_by.name if subtask.updated_by else None,
+                'created_by_employee': subtask.created_by.first_name if subtask.created_by else None,
+                'updated_by_employee': subtask.updated_by.first_name if subtask.updated_by else None,
             }
             sub_task_data.append(subtask_dict)
 

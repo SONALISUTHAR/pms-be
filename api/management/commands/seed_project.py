@@ -6,6 +6,7 @@ from faker import Faker
 import random
 from datetime import date, timedelta
 from api.Employee.model import Employee
+from django.contrib.auth.models import User
 
 fake = Faker()
 
@@ -20,7 +21,8 @@ class Command(BaseCommand):
 
         employees = list(Employee.objects.all())
         companies = list(Company.objects.all())
-        statuses = list(Status.objects.all())  # Assuming Status model is properly defined
+        statuses = list(Status.objects.all())
+        users = list(User.objects.all())
 
         if not companies:
             self.stdout.write(self.style.ERROR('No companies found in the database.'))
@@ -33,10 +35,15 @@ class Command(BaseCommand):
         if not employees:
              self.stdout.write(self.style.ERROR('No Employee instances available.'))
              return
+        
+        if not users:
+             self.stdout.write(self.style.ERROR('No User instances available.'))
+             return
 
         for _ in range(n):
             company = random.choice(companies)
             status = random.choice(statuses)
+            user = random.choice(users)
 
             project = Project.objects.create(
                 title=fake.sentence(nb_words=3),
@@ -47,7 +54,7 @@ class Command(BaseCommand):
                 start_date=date.today(),
                 priority=fake.random_element(elements=['high', 'low', 'medium', 'highest']),
                 due_Date=date.today() + timedelta(days=random.randint(15, 60)),
-                created_by=random.choice(employees),
-                updated_by=random.choice(employees),
+                created_by=user,
+                updated_by=user,
             )
             self.stdout.write(self.style.SUCCESS(f'Project "{project.title}" created.'))
