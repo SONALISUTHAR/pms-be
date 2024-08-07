@@ -6,8 +6,8 @@ class TasksSerializer(serializers.ModelSerializer):
     status_title = serializers.SerializerMethodField()
     owner_name = serializers.SerializerMethodField()
     assignee_name = serializers.SerializerMethodField()
-    created_by_employee = serializers.SerializerMethodField()
-    updated_by_employee = serializers.SerializerMethodField()
+    created_by_user = serializers.SerializerMethodField()
+    updated_by_user = serializers.SerializerMethodField()
     team_title = serializers.SerializerMethodField()
 
     class Meta:
@@ -33,9 +33,9 @@ class TasksSerializer(serializers.ModelSerializer):
             'created_at',
             'updated_at',
             'created_by',
-            'created_by_employee',
+            'created_by_user',
             'updated_by',
-            'updated_by_employee',
+            'updated_by_user',
             'timestamp'
         ]
 
@@ -51,11 +51,11 @@ class TasksSerializer(serializers.ModelSerializer):
     def get_assignee_name(self, obj):
         return obj.assignee.name if obj.assignee else None
 
-    def get_created_by_employee(self, obj):
-        return obj.created_by.name if obj.created_by else None
+    def get_created_by_user(self, obj):
+        return obj.created_by.first_name if obj.created_by else None
 
-    def get_updated_by_employee(self, obj):
-        return obj.updated_by.name if obj.updated_by else None
+    def get_updated_by_user(self, obj):
+        return obj.updated_by.first_name if obj.updated_by else None
 
     def get_team_title(self, obj):
         return obj.team.title if obj.team else None

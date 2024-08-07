@@ -6,7 +6,9 @@ class ApiConfig(AppConfig):
     name = "api"
 
     def ready(self):
+        #signal
         import api.Project.signal
+        #models
         import api.Address.model
         import api.Comment.model
         import api.Company.model

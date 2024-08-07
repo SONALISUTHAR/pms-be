@@ -3,6 +3,7 @@ from api.Project.model import Project
 from api.Status.model import Status
 from api.Employee.model import Employee
 from api.Team.model import Team
+from django.contrib.auth.models import User
 import uuid
 
 
@@ -31,8 +32,8 @@ class Task(models.Model):
     due_Date = models.DateField()
     created_at=models.DateTimeField(auto_now=True)
     updated_at=models.DateTimeField(auto_now=True)
-    created_by = models.ForeignKey(Employee,on_delete=models.CASCADE, related_name='task_createdBy_employee_FK')
-    updated_by = models.ForeignKey(Employee,on_delete=models.CASCADE, related_name='task_updatedBy_employee_FK')
+    created_by = models.ForeignKey(User,on_delete=models.CASCADE, related_name='task_createdBy_employee_FK')
+    updated_by = models.ForeignKey(User,on_delete=models.CASCADE, related_name='task_updatedBy_employee_FK')
     timestamp = models.DateTimeField(auto_now_add=True)
     
     def __str__(self):

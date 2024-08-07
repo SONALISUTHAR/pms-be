@@ -7,6 +7,7 @@ from faker import Faker
 import random
 from api.Employee.model import Employee
 from api.Status.model import Status
+from django.contrib.auth.models import User
 
 fake = Faker()
 
@@ -23,6 +24,8 @@ class Command(BaseCommand):
         tasks = list(Task.objects.all())
         projects = list(Project.objects.all())
         statuses = list(Status.objects.all())
+        users = list(User.objects.all())
+
 
         if not employees:
             self.stdout.write(self.style.ERROR('No Employee instances available.'))
@@ -39,6 +42,10 @@ class Command(BaseCommand):
         
         if not statuses:
             self.stdout.write(self.style.ERROR('No Status instances available.'))
+            return
+        
+        if not users:
+            self.stdout.write(self.style.ERROR('No user instances available.'))
             return
 
 
@@ -57,8 +64,8 @@ class Command(BaseCommand):
                 owner=random.choice(employees),
                 assignee=random.choice(employees),
                 tasks=task,
-                created_by=random.choice(employees),
-                updated_by=random.choice(employees),
+                created_by=random.choice(users),
+                updated_by=random.choice(users),
             )
 
             self.stdout.write(self.style.SUCCESS(f'Successfully created Subtask: {subtask.id}'))
