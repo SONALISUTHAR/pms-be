@@ -23,19 +23,19 @@ from drf_yasg.views import get_schema_view
 from drf_yasg import openapi
 
 router=routers.DefaultRouter()
-router.register(r'user',userView.UserViewset),
-router.register(r'role',roleView.RoleViewset),
-router.register(r'address',addressView.AddressViewset),
-router.register(r'company',companyView.CompanyViewset),
-router.register(r'position',positionView.PositionViewset),
-router.register(r'employee',employeeView.EmployeeViewset),
-router.register(r'status',statusView.StatusViewset),
-router.register(r'project',projectView.ProjectViewset),
-router.register(r'team',teamView.TeamViewset),
-router.register(r'task',tasksView.TasksViewset),
-router.register(r'subtask',subtasksView.SubtasksViewset),
-router.register(r'comment',commentView.CommentViewset),
-router.register(r'permission',permissionView.PermissionViewset),
+router.register(r'user',userView.UserViewset, basename='user'),
+router.register(r'role',roleView.RoleViewset, basename='role'),
+router.register(r'address',addressView.AddressViewset, basename='address'),
+router.register(r'company',companyView.CompanyViewset, basename='company'),
+router.register(r'position',positionView.PositionViewset, basename='position'),
+router.register(r'employee',employeeView.EmployeeViewset, basename='employee'),
+router.register(r'status',statusView.StatusViewset, basename='status'),
+router.register(r'project',projectView.ProjectViewset, basename='project'),
+router.register(r'team',teamView.TeamViewset, basename='team'),
+router.register(r'task',tasksView.TasksViewset, basename='task'),
+router.register(r'subtask',subtasksView.SubtasksViewset, basename='subtask'),
+router.register(r'comment',commentView.CommentViewset, basename='comment'),
+router.register(r'permission', permissionView.PermissionViewset, basename='permission'),
 
 
 # Create a schema view for drf-yasg
@@ -62,5 +62,5 @@ urlpatterns = [
     path('projectCompletion/<uuid:project_id>/', project_completion_percentage, name='projectCompletion'),
     path('taskCompletion/<uuid:task_id>/', task_progress_percentage, name='TaskCompletion'),
     path('teamProgressPercentage/<uuid:team_id>/',team_progress_percentage, name = 'teamProgressPercentage'),
-     path('teamMembers/<uuid:team_id>/', teamMembers, name='teamMembers'),
+    path('teamMembers/<uuid:team_id>/', teamMembers, name='teamMembers'),
 ]

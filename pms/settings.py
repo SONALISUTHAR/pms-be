@@ -109,17 +109,6 @@ DATABASES = {
      }
 }
 
-# DATABASES = {
-#      'default': {
-#          'ENGINE': 'django.db.backends.postgresql',
-#          'NAME': 'pms_dev',
-#          'HOST': 'localhost',
-#          'PORT': '5432',
-#          'USER': 'pms',
-#          'PASSWORD': 'zxcvbnmIn@511#'
-#      }
-# }
-
 # Password validation
 # https://docs.djangoproject.com/en/5.0/ref/settings/#auth-password-validators
 

@@ -3,10 +3,9 @@ from django.contrib.auth.models import User, Group
 from django.contrib.auth.hashers import make_password
 
 class UserSerializer(serializers.ModelSerializer):
-    groups = serializers.SlugRelatedField(
-        slug_field='name',
-        queryset=Group.objects.all(),
-        many=True
+    groups = serializers.PrimaryKeyRelatedField(
+        many=True,
+        queryset=Group.objects.all()
     )
 
     class Meta:
