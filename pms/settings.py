@@ -104,8 +104,8 @@ DATABASES = {
          'NAME': 'pms_dev_v1',
          'HOST': 'localhost',
          'PORT': '5432',
-         'USER': 'postgres',
-         'PASSWORD': '123456'
+         'USER': 'khyati',
+         'PASSWORD': 'Welcome@1'
      }
 }
 
