@@ -14,7 +14,7 @@ from api.Position import view as positionView
 from api.Role import view as roleView
 from api.Team import view as teamView
 from api.Permission import view as permissionView
-from .views import get_project_data, get_task_data, get_employee_by_project_id, teamMembers
+from .views import get_project_data, get_task_data, get_employee_by_project_id, teamMembers, UserPermissionsView
 from api.ProgressRateOfProject.view import project_completion_percentage, task_progress_percentage, team_progress_percentage
 
 from rest_framework import routers
@@ -63,4 +63,5 @@ urlpatterns = [
     path('taskCompletion/<uuid:task_id>/', task_progress_percentage, name='TaskCompletion'),
     path('teamProgressPercentage/<uuid:team_id>/',team_progress_percentage, name = 'teamProgressPercentage'),
     path('teamMembers/<uuid:team_id>/', teamMembers, name='teamMembers'),
+    path('userPermissionList/', UserPermissionsView.as_view(), name='userPermissionList'),
 ]

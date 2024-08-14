@@ -5,7 +5,7 @@ import re
 
 class CustomPermission(BasePermission):
     req = None
-    allowed_groups_for_custom_api = {'admin', 'sales', 'creator', 'editor', 'manager', 'leader', 'employee', 'client', 'backoffice','support'}
+    allowed_groups_for_custom_api = {'admin', 'sales', 'creator', 'editor', 'manager', 'leader', 'employee', 'client', 'backoffice','support', 'CompanyUser'}
     def get_next_segment_after_api_v1(self, request):
         resolved_url = resolve(request.path_info)
         url_path = resolved_url.route
@@ -56,3 +56,70 @@ class CustomPermission(BasePermission):
                 return False
         except:
             return True
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# class IsCompanyUserOrReadOnly(BasePermission):
+#     """
+#     Allows access only to CompanyUser group for their own company's records.
+#     Superusers have full access.
+#     """
+#     def has_permission(self, request, view):
+#         if request.user.is_superuser:
+#             return True
+#         return request.user.groups.filter(name='CompanyUser').exists()
+
+#     def has_object_permission(self, request, view, obj):
+#         if request.user.is_superuser:
+#             return True
+#         return obj.company == request.user.employee.company
+
+
+# class IsProjectManagerOrReadOnly(BasePermission):
+#     """
+#     Allows access only to ProjectManager group for their own projects.
+#     Superusers have full access.
+#     """
+#     def has_permission(self, request, view):
+#         if request.user.is_superuser:
+#             return True
+#         return request.user.groups.filter(name='ProjectManager').exists()
+
+#     def has_object_permission(self, request, view, obj):
+#         if request.user.is_superuser:
+#             return True
+#         return obj.manager == request.user.employee
+
+
+# class IsTeamLeaderOrReadOnly(BasePermission):
+#     """
+#     Allows access only to TeamLeader group for their own team's tasks.
+#     Superusers have full access.
+#     """
+#     def has_permission(self, request, view):
+#         if request.user.is_superuser:
+#             return True
+#         return request.user.groups.filter(name='TeamLeader').exists()
+
+#     def has_object_permission(self, request, view, obj):
+#         if request.user.is_superuser:
+#             return True
+#         return obj.team.leader == request.user.employee

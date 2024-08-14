@@ -41,12 +41,18 @@ REST_FRAMEWORK = {
 
     'DEFAULT_PERMISSION_CLASSES': [
         'rest_framework.permissions.IsAuthenticatedOrReadOnly', # people can only read api who is not authorized
-        'api.permissions.CustomPermission' #for role permission
+        'api.permissions.CustomPermission', #for role permission
+        # 'api.permissions.IsCompanyUserOrReadOnly',  # For company-level access
+        # 'api.permissions.IsProjectManagerOrReadOnly',  # For project-level access
+        # 'api.permissions.IsTeamLeaderOrReadOnly',  # For team-level access
     ],
     #filter
-    'DEFAULT_FILTER_BACKENDS': ['django_filters.rest_framework.DjangoFilterBackend', 'rest_framework.filters.SearchFilter',],
+    'DEFAULT_FILTER_BACKENDS': [
+        'django_filters.rest_framework.DjangoFilterBackend', 
+        'rest_framework.filters.SearchFilter',],
     #pagination
-    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination', 'PAGE_SIZE': 10,  # Adjust this value based on your requirements
+    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination', 
+    'PAGE_SIZE': 10,  # Adjust this value based on your requirements
 }
 
 # Add simple JWT settings
