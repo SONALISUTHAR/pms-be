@@ -17,3 +17,19 @@ class ProjectViewset(ModelViewSet):
         'description': ['exact'],
     }
     search_fields = ['title', 'description']
+
+
+
+
+
+
+    # def get_queryset(self):
+    #     user = self.request.user
+    #     if user.is_superuser:
+    #         return Project.objects.all()  # Superuser can access all projects
+    #     elif user.groups.filter(name='CompanyUser').exists():
+    #         return Project.objects.filter(company=user.employee_user_fk.company)
+    #     elif user.groups.filter(name='ProjectManager').exists():
+    #         return Project.objects.filter(manager=user.employee_user_fk)
+    #     else:
+    #         return Project.objects.none()

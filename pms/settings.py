@@ -41,12 +41,18 @@ REST_FRAMEWORK = {
 
     'DEFAULT_PERMISSION_CLASSES': [
         'rest_framework.permissions.IsAuthenticatedOrReadOnly', # people can only read api who is not authorized
-        'api.permissions.CustomPermission' #for role permission
+        'api.permissions.CustomPermission', #for role permission
+        # 'api.permissions.IsCompanyUserOrReadOnly',  # For company-level access
+        # 'api.permissions.IsProjectManagerOrReadOnly',  # For project-level access
+        # 'api.permissions.IsTeamLeaderOrReadOnly',  # For team-level access
     ],
     #filter
-    'DEFAULT_FILTER_BACKENDS': ['django_filters.rest_framework.DjangoFilterBackend', 'rest_framework.filters.SearchFilter',],
+    'DEFAULT_FILTER_BACKENDS': [
+        'django_filters.rest_framework.DjangoFilterBackend', 
+        'rest_framework.filters.SearchFilter',],
     #pagination
-    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination', 'PAGE_SIZE': 10,  # Adjust this value based on your requirements
+    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination', 
+    'PAGE_SIZE': 10,  # Adjust this value based on your requirements
 }
 
 # Add simple JWT settings
@@ -104,21 +110,10 @@ DATABASES = {
          'NAME': 'pms_dev_v1',
          'HOST': 'localhost',
          'PORT': '5432',
-         'USER': 'postgres',
-         'PASSWORD': '123456'
+         'USER': 'khyati',
+         'PASSWORD': 'Welcome@1'
      }
 }
-
-# DATABASES = {
-#      'default': {
-#          'ENGINE': 'django.db.backends.postgresql',
-#          'NAME': 'pms_dev',
-#          'HOST': 'localhost',
-#          'PORT': '5432',
-#          'USER': 'pms',
-#          'PASSWORD': 'zxcvbnmIn@511#'
-#      }
-# }
 
 # Password validation
 # https://docs.djangoproject.com/en/5.0/ref/settings/#auth-password-validators

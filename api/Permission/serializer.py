@@ -5,3 +5,7 @@ class PermissionSerializer(serializers.ModelSerializer):
     class Meta:
         model = Permission
         fields = '__all__'
+
+class GroupPermissionsSerializer(serializers.Serializer):
+    group_name = serializers.CharField()
+    permissions = PermissionSerializer(many=True)

@@ -9,6 +9,10 @@ from api.Project.serializer import ProjectSerializer
 from api.Tasks.serializer import TasksSerializer
 from api.Subtasks.serializer import SubtasksSerializer
 from api.Employee.serializer import EmployeeSerializer
+from rest_framework.views import APIView
+from rest_framework.permissions import IsAuthenticated
+from api.Permission.serializer import PermissionSerializer
+
 
 @api_view(['GET'])
 def get_project_data(request, project_id):
@@ -176,3 +180,22 @@ def teamMembers(request, team_id):
 
 
 
+class UserPermissionsView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, *args, **kwargs):
+        user = request.user
+        group_permissions = []
+
+        # Get all groups the user is part of
+        groups = user.groups.all()
+
+        # Collect permissions for each group
+        for group in groups:
+            permissions = group.permissions.all()
+            group_permissions.append({
+                'group_name': group.name,
+                'permissions': PermissionSerializer(permissions, many=True).data
+            })
+
+        return Response(group_permissions)

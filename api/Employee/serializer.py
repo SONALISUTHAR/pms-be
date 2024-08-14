@@ -24,7 +24,8 @@ class EmployeeSerializer(serializers.ModelSerializer):
             'company_name',
             'created_at',
             'updated_at',
-            'timestamp'
+            'timestamp',
+            'user'
         ]
 
     def get_address_title(self, obj):
