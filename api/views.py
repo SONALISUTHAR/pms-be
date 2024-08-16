@@ -12,6 +12,8 @@ from api.Employee.serializer import EmployeeSerializer
 from rest_framework.views import APIView
 from rest_framework.permissions import IsAuthenticated
 from api.Permission.serializer import PermissionSerializer
+from django.contrib.auth.decorators import login_required
+from django.http import JsonResponse
 
 
 @api_view(['GET'])
@@ -178,7 +180,17 @@ def teamMembers(request, team_id):
     except Team.DoesNotExist:
         return Response(status=404)
 
+class CheckUserType(APIView):
+    permission_classes = [IsAuthenticated]
 
+    def get(self, request):
+        user = request.user
+        user_type = 'regular'
+        
+        if user.is_superuser:
+            user_type = 'superuser'
+        
+        return Response({'user_type': user_type})
 
 class UserPermissionsView(APIView):
     permission_classes = [IsAuthenticated]
