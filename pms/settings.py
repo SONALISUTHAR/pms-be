@@ -42,9 +42,7 @@ REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': [
         'rest_framework.permissions.IsAuthenticatedOrReadOnly', # people can only read api who is not authorized
         'api.permissions.CustomPermission', #for role permission
-        # 'api.permissions.IsCompanyUserOrReadOnly',  # For company-level access
-        # 'api.permissions.IsProjectManagerOrReadOnly',  # For project-level access
-        # 'api.permissions.IsTeamLeaderOrReadOnly',  # For team-level access
+        'api.permissions.IsCompanyUser',
     ],
     #filter
     'DEFAULT_FILTER_BACKENDS': [

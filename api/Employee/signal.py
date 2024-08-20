@@ -3,17 +3,15 @@ from django.db.models.signals import post_save
 from django.dispatch import receiver
 from django.contrib.auth.models import User, Group, Permission
 from api.Employee.model import Employee
-from api.Position.model import Position
-from api.Address.model import Address
 
 @receiver(post_save, sender=Employee)
 def create_user_for_employee(sender, instance, created, **kwargs):
-    if created:
+    if created and not instance.company:
         # Use lowercase for the group name
         group_name = 'employee'
-        group, created = Group.objects.get_or_create(name=group_name)
+        group, group_created = Group.objects.get_or_create(name=group_name)
 
-        if created:
+        if group_created:
             # Assign permissions to the 'employee' group
             permissions = [
                 36, 68, 44, 48, 40, 56, 49, 50, 51, 52, 61, 62, 63, 64, 57, 58, 59, 60,

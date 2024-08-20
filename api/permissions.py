@@ -5,7 +5,7 @@ import re
 
 class CustomPermission(BasePermission):
     req = None
-    allowed_groups_for_custom_api = {'admin', 'sales', 'creator', 'editor', 'manager', 'leader', 'employee', 'client', 'backoffice', 'support', 'CompanyUser'}
+    allowed_groups_for_custom_api = {'admin', 'sales', 'creator', 'editor', 'manager', 'leader', 'employee', 'client', 'backoffice', 'support', 'company'}
     
     def get_next_segment_after_api_v1(self, request):
         resolved_url = resolve(request.path_info)
@@ -77,62 +77,23 @@ class CustomPermission(BasePermission):
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# class CompanyBasedPermission(BasePermission):
-#     def has_permission(self, request, view):
-#         # Allow all permissions for superusers
-#         if request.user.is_superuser:
-#             return True
-#         # Use your existing custom permission logic
-#         return CustomPermission().has_permission(request, view)
-#     def filter_queryset(self, request, queryset, view):
-#         # If the user is a superuser, return the full queryset without filtering
-#         if request.user.is_superuser:
-#             return queryset
-#         # Otherwise, filter the queryset by the user's company
-#         user_company = request.user.employee.company
-#         return queryset.filter(company=user_company)
-
-
-        
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+class IsCompanyUser(BasePermission):
+    """
+    Allows access only to users in the backoffice group for their own company's records.
+    Superusers have full access.
+    """
+    def has_permission(self, request, view):
+        # Allow full access for superusers
+        if request.user.is_superuser:
+            return True
+        # Check if the user belongs to the 'backoffice' group
+        return request.user.groups.filter(name='backoffice').exists()
+    def has_object_permission(self, request, view, obj):
+        # Allow full access for superusers
+        if request.user.is_superuser:
+            return True    
+        # Check if the object belongs to the user's company
+        return obj.company == request.user.employee.company
 
 
 
