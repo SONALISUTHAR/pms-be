@@ -8,6 +8,8 @@ class ApiConfig(AppConfig):
     def ready(self):
         #signal
         import api.Project.signal
+        import api.Company.signal
+        import api.Employee.signal
         #models
         import api.Address.model
         import api.Comment.model

@@ -73,6 +73,49 @@ class CustomPermission(BasePermission):
             return 'change_' + codeFor
         else:
             return None  # Return None for invalid methods
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# class CompanyBasedPermission(BasePermission):
+#     def has_permission(self, request, view):
+#         # Allow all permissions for superusers
+#         if request.user.is_superuser:
+#             return True
+#         # Use your existing custom permission logic
+#         return CustomPermission().has_permission(request, view)
+#     def filter_queryset(self, request, queryset, view):
+#         # If the user is a superuser, return the full queryset without filtering
+#         if request.user.is_superuser:
+#             return queryset
+#         # Otherwise, filter the queryset by the user's company
+#         user_company = request.user.employee.company
+#         return queryset.filter(company=user_company)
+
 
         
 

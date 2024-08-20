@@ -6,6 +6,7 @@ from api.Company.serializer import CompanySerializer
 from rest_framework import filters
 from django_filters.rest_framework import DjangoFilterBackend
 from api.Company.filters import CompanyFilter
+# from api.permissions import CompanyBasedPermission
 
 class CompanyViewset(ModelViewSet):
     queryset = Company.objects.all().order_by("-timestamp")
