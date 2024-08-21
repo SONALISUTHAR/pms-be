@@ -6,10 +6,12 @@ from api.Tasks.serializer import TasksSerializer
 from rest_framework import filters
 from django_filters.rest_framework import DjangoFilterBackend
 from api.Tasks.filters import TasksFilter
+from api.permissions import CustomPermission
 
 class TasksViewset(ModelViewSet):
     queryset = Task.objects.all().order_by("-timestamp")
     serializer_class = TasksSerializer
+    permission_classes = [CustomPermission]
 
     #filter
     filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]

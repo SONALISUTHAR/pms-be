@@ -6,19 +6,19 @@ from api.Project.serializer import ProjectSerializer
 from rest_framework import filters
 from django_filters.rest_framework import DjangoFilterBackend
 from api.Project.filters import ProjectFilter
-from api.permissions import IsCompanyUser
+from api.permissions import CustomPermission
 from api.Employee.model import Employee
 
 class ProjectViewset(ModelViewSet):
     queryset = Project.objects.all().order_by("-timestamp")
     serializer_class = ProjectSerializer
-    permission_classes = [IsCompanyUser]
+    permission_classes = [CustomPermission]
 
     # filter
     filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
     filterset_class = ProjectFilter
-    search_fields = ['name', 'description']
-    ordering_fields = ['name', 'created_at']
+    search_fields = ['title', 'description']
+    ordering_fields = ['title', 'created_at']
 
     def get_queryset(self):
         user = self.request.user

@@ -7,11 +7,11 @@ from rest_framework import filters
 from django_filters.rest_framework import DjangoFilterBackend
 from api.Address.filters import AddressFilter
 from api.Employee.model import Employee
-from api.permissions import IsCompanyUser
+from api.permissions import CustomPermission
 
 class AddressViewset(ModelViewSet):
     serializer_class = AddressSerializer
-    permission_classes = [IsCompanyUser]
+    permission_classes = [CustomPermission]
 
     # Filters
     filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]

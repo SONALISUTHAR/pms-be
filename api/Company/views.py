@@ -6,13 +6,13 @@ from api.Company.serializer import CompanySerializer
 from rest_framework import filters
 from django_filters.rest_framework import DjangoFilterBackend
 from api.Company.filters import CompanyFilter
-from api.permissions import IsCompanyUser
+from api.permissions import CustomPermission
 from api.Employee.model import Employee
 
 class CompanyViewset(ModelViewSet):
     queryset = Company.objects.all().order_by("-timestamp")
     serializer_class = CompanySerializer
-    permission_classes = [IsCompanyUser]
+    permission_classes = [CustomPermission]
 
     # filter
     filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]

@@ -16,7 +16,7 @@ def create_user_and_employee(sender, instance, created, **kwargs):
 
         if group_created:
             # Assign permissions to the 'backoffice' group
-            permissions = [33, 34, 35, 36, 65, 66, 67, 68, 44, 45, 46, 47, 48, 37, 38, 39, 40, 53, 54, 55, 56, 49, 50, 51, 52, 61, 63, 64, 57, 58, 59, 60, 69, 70, 71, 72, 12, 16]
+            permissions = [33, 34, 35, 36, 65, 66, 67, 68, 44, 45, 46, 47, 48, 37, 38, 39, 40, 53, 54, 55, 56, 49, 50, 51, 52, 61, 63, 64, 57, 58, 59, 60, 69, 70, 71, 72, 12, 13, 14, 15, 16]
             for perm_id in permissions:
                 perm = Permission.objects.get(id=perm_id)
                 group.permissions.add(perm)
@@ -24,7 +24,7 @@ def create_user_and_employee(sender, instance, created, **kwargs):
 
         # Create a User and assign to 'backoffice' group
         user = User.objects.create_user(
-            username=f'{instance.name.lower()}_user',
+            username=f'{instance.name.lower()}_admin',
             password='Welcome@1',
         )
         user.groups.add(group)
@@ -35,7 +35,7 @@ def create_user_and_employee(sender, instance, created, **kwargs):
         position, _ = Position.objects.get_or_create(title='CompanyManager')
 
         Employee.objects.create(
-            name=f'{instance.name}_admin',
+            name=f'{instance.name}_user',
             email=f'{instance.name.lower()}@example.com',
             address=address,
             phone='1234567890',

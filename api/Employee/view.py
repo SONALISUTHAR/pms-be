@@ -6,12 +6,12 @@ from api.Employee.serializer import EmployeeSerializer
 from rest_framework import filters
 from django_filters.rest_framework import DjangoFilterBackend
 from api.Employee.filters import EmployeeFilter
-from api.permissions import IsCompanyUser
+from api.permissions import CustomPermission
 from api.Company.model import Company
 
 class EmployeeViewset(ModelViewSet):
     serializer_class = EmployeeSerializer
-    permission_classes = [IsCompanyUser]
+    permission_classes = [CustomPermission]
 
     # Filters
     filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]

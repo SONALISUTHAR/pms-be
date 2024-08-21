@@ -6,12 +6,12 @@ from api.Team.serializer import TeamSerializer
 from rest_framework import filters
 from django_filters.rest_framework import DjangoFilterBackend
 from api.Employee.model import Employee
-from api.permissions import IsCompanyUser
+from api.permissions import CustomPermission
 
 class TeamViewset(ModelViewSet):
     queryset = Team.objects.all().order_by("-timestamp")
     serializer_class = TeamSerializer
-    permission_classes = [IsCompanyUser]
+    permission_classes = [CustomPermission]
 
     # Filters
     filter_backends = [DjangoFilterBackend, filters.SearchFilter]

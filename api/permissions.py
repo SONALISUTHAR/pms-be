@@ -77,71 +77,58 @@ class CustomPermission(BasePermission):
 
 
 
-class IsCompanyUser(BasePermission):
-    """
-    Allows access only to users in the backoffice group for their own company's records.
-    Superusers have full access.
-    """
-    def has_permission(self, request, view):
-        # Allow full access for superusers
-        if request.user.is_superuser:
-            return True
-        # Check if the user belongs to the 'backoffice' group
-        return request.user.groups.filter(name='backoffice').exists()
-    def has_object_permission(self, request, view, obj):
-        # Allow full access for superusers
-        if request.user.is_superuser:
-            return True    
-        # Check if the object belongs to the user's company
-        return obj.company == request.user.employee.company
 
-
-
-
-
-# class IsCompanyUserOrReadOnly(BasePermission):
+# class IsCompanyUser(BasePermission):
 #     """
-#     Allows access only to CompanyUser group for their own company's records.
+#     Allows access only to users in the backoffice group for their own company's records.
 #     Superusers have full access.
 #     """
 #     def has_permission(self, request, view):
+#         # Allow full access for superusers
 #         if request.user.is_superuser:
 #             return True
-#         return request.user.groups.filter(name='CompanyUser').exists()
 
+#         # Check if the user belongs to the 'backoffice' group
+#         if not request.user.groups.filter(name='backoffice').exists():
+#             return False
+
+#         # Extract the relevant permission code based on the request method
+#         permission_codename = self.get_code(view)
+
+#         if not permission_codename:
+#             return False
+
+#         # Get the model class from the serializer
+#         model = view.get_serializer().Meta.model
+#         app_label = model._meta.app_label
+#         model_name = model._meta.model_name
+#         full_permission = f"{app_label}.{permission_codename}_{model_name}"
+
+#         return request.user.has_perm(full_permission)
+
+#     def getCode(self, codeFor):
+#         method = IsCompanyUser.req.method
+#         if method == 'POST':
+#             return 'add_' + codeFor
+#         elif method == 'GET':
+#             return 'view_' + codeFor
+#         elif method == 'DELETE':
+#             return 'delete_' + codeFor
+#         elif method == 'PUT' or method == 'PATCH':
+#             return 'change_' + codeFor
+#         else:
+#             return None  # Return None for invalid methods
 #     def has_object_permission(self, request, view, obj):
+#         # Allow full access for superusers
 #         if request.user.is_superuser:
 #             return True
-#         return obj.company == request.user.employee.company
 
+#         # Ensure the user has an associated employee object
+#         try:
+#             employee = request.user.employee
+#         except AttributeError:
+#             return False
 
-# class IsProjectManagerOrReadOnly(BasePermission):
-#     """
-#     Allows access only to ProjectManager group for their own projects.
-#     Superusers have full access.
-#     """
-#     def has_permission(self, request, view):
-#         if request.user.is_superuser:
-#             return True
-#         return request.user.groups.filter(name='ProjectManager').exists()
+#         # Check if the object belongs to the user's company
+#         return obj.company == employee.company
 
-#     def has_object_permission(self, request, view, obj):
-#         if request.user.is_superuser:
-#             return True
-#         return obj.manager == request.user.employee
-
-
-# class IsTeamLeaderOrReadOnly(BasePermission):
-#     """
-#     Allows access only to TeamLeader group for their own team's tasks.
-#     Superusers have full access.
-#     """
-#     def has_permission(self, request, view):
-#         if request.user.is_superuser:
-#             return True
-#         return request.user.groups.filter(name='TeamLeader').exists()
-
-#     def has_object_permission(self, request, view, obj):
-#         if request.user.is_superuser:
-#             return True
-#         return obj.team.leader == request.user.employee
