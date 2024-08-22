@@ -1,6 +1,7 @@
 from rest_framework.viewsets import ModelViewSet
 from api.Project.model import Project
 from api.Project.serializer import ProjectSerializer
+from django.db.models import Q
 
 # filter
 from rest_framework import filters
@@ -30,8 +31,26 @@ class ProjectViewset(ModelViewSet):
         try:
             # Get the employee object related to the user
             employee = Employee.objects.get(user=user)
-            # Filter projects by the company associated with the employee
-            return Project.objects.filter(company=employee.company)
+            user_groups = user.groups.values_list('name', flat=True)
+
+            if 'backoffice' in user_groups:
+                # Backoffice users can access all projects within the same company
+                return Project.objects.filter(company=employee.company)
+
+            elif 'projectManager' in user_groups:
+                # Project Managers can access only the projects where they are the manager
+                return Project.objects.filter(manager=employee)
+
+            elif 'teamLeader' in user_groups:
+                # Team Leaders can access only the projects related to their teams
+                return Project.objects.filter(
+                    Q(team_project_FK__leader=employee) | Q(team_project_FK__employees=employee)
+                ).distinct()
+
+            else:
+                # Regular employees can access only the projects where they are part of the team
+                return Project.objects.filter(team_project_FK__employees=employee).distinct()
+
         except Employee.DoesNotExist:
             # Handle the case where the user has no associated Employee
             return Project.objects.none()

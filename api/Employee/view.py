@@ -29,8 +29,16 @@ class EmployeeViewset(ModelViewSet):
         try:
             # Get the employee object related to the user
             employee = Employee.objects.get(user=user)
-            # Filter employees by the company associated with the user's employee
-            return Employee.objects.filter(company=employee.company).order_by("-timestamp")
+            user_groups = user.groups.values_list('name', flat=True)
+
+            if 'backoffice' in user_groups or 'projectManager' in user_groups or 'teamLeader' in user_groups:
+                # Backoffice, Project Manager, and Team Leader users can access all employees within the same company
+                return Employee.objects.filter(company=employee.company).order_by("-timestamp")
+
+            else:
+                # Default: return no employees if the user has no applicable group
+                return Employee.objects.none()
+
         except Employee.DoesNotExist:
             # Handle the case where the user has no associated Employee
             return Employee.objects.none()

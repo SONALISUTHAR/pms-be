@@ -14,19 +14,13 @@ class Command(BaseCommand):
             'api.management.commands.seed_user',
             'api.management.commands.seed_address',
             'api.management.commands.seed_company',
-
             'api.management.commands.seed_position',
-
             'api.management.commands.seed_employee',
-            
             'api.management.commands.seed_status',    
             'api.management.commands.seed_project',
-
-
             'api.management.commands.seed_team',
             'api.management.commands.seed_task',
             'api.management.commands.seed_subtask', 
-            
             'api.management.commands.seed_comment',
         ]
 

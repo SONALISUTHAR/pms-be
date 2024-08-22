@@ -9,8 +9,6 @@ class ApiConfig(AppConfig):
         #signal
         import api.Project.signal
         import api.Company.signal
-        # import api.Employee.signal
-        # import api.signals
         #models
         import api.Address.model
         import api.Comment.model

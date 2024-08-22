@@ -1,6 +1,7 @@
 from rest_framework.viewsets import ModelViewSet
 from api.Team.model import Team
 from api.Team.serializer import TeamSerializer
+from django.db.models import Q
 
 # Filters
 from rest_framework import filters
@@ -21,6 +22,9 @@ class TeamViewset(ModelViewSet):
     }
     search_fields = ['title', 'description']
 
+
+
+
     def get_queryset(self):
         user = self.request.user
 
@@ -31,8 +35,27 @@ class TeamViewset(ModelViewSet):
         try:
             # Get the employee object related to the user
             employee = Employee.objects.get(user=user)
-            # Filter teams by the company associated with the employee's projects
-            return Team.objects.filter(project__company=employee.company)
+            user_groups = user.groups.values_list('name', flat=True)
+
+            if 'backoffice' in user_groups:
+                # Backoffice users can access all teams within the same company
+                return Team.objects.filter(project__company=employee.company)
+
+            elif 'projectManager' in user_groups:
+                # Project Managers can access only the teams related to their projects
+                return Team.objects.filter(project__manager=employee)
+
+            elif 'teamLeader' in user_groups:
+                # Team Leaders can access only the teams they lead or are part of
+                return Team.objects.filter(
+                    Q(leader=employee) | Q(employees=employee)
+                ).distinct()
+
+            else:
+                # Regular employees can access only the teams they are part of
+                return Team.objects.filter(employees=employee).distinct()
+
         except Employee.DoesNotExist:
             # Handle the case where the user has no associated Employee
             return Team.objects.none()
+
