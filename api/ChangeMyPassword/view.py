@@ -5,7 +5,7 @@ from rest_framework.views import APIView
 
 
 class ChangeMyPasswordView(APIView):
-    permission_classes = [CustomPermission]
+    permission_classes = []
 
     def post(self, request, *args, **kwargs):
         user = request.user

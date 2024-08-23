@@ -17,6 +17,7 @@ from api.Permission import view as permissionView
 from .views import get_project_data, get_task_data, get_employee_by_project_id, teamMembers, UserPermissionsView, CheckUserType
 from api.ProgressRateOfProject.view import project_completion_percentage, task_progress_percentage, team_progress_percentage
 from api.ChangeMyPassword.view import ChangeMyPasswordView
+from api.ForgetPassword.view import PasswordResetRequestView, PasswordResetConfirmView
 
 from rest_framework import routers
 from rest_framework import permissions
@@ -67,4 +68,6 @@ urlpatterns = [
     path('userPermissionList/', UserPermissionsView.as_view(), name='userPermissionList'),
     path('checkSuperuser/', CheckUserType.as_view(), name='checkSuperuser'),
     path('changeMyPassword/', ChangeMyPasswordView.as_view(), name='changeMyPassword'),
+    path('passwordReset/', PasswordResetRequestView.as_view(), name='passwordResetRequest'),
+    path('passwordResetConfirm/<uidb64>/<token>/', PasswordResetConfirmView.as_view(), name='passwordResetConfirm'),
 ]
