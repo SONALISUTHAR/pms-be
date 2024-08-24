@@ -10,6 +10,7 @@ from rest_framework.views import APIView
 from django.contrib.auth.models import User
 from rest_framework.permissions import AllowAny
 from rest_framework import serializers
+from django.conf import settings
 
 class PasswordResetRequestView(APIView):
     permission_classes = [AllowAny]
@@ -20,7 +21,7 @@ class PasswordResetRequestView(APIView):
         if user:
             token = default_token_generator.make_token(user)
             uid = urlsafe_base64_encode(force_bytes(user.pk))
-            reset_link = f"http://127.0.0.1:8002/api/v1/passwordResetConfirm/{uid}/{token}/"
+            reset_link = f"{settings.BASE_URL}/api/v1/passwordResetConfirm/{uid}/{token}/"
 
             # Store the reset link in a variable
             click_this_link = reset_link

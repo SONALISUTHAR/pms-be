@@ -2,11 +2,21 @@
 """Django's command-line utility for administrative tasks."""
 import os
 import sys
+from dotenv import load_dotenv
+load_dotenv(override=True)
 
 
 def main():
-    """Run administrative tasks."""
-    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "pms.settings")
+    ENV = os.getenv("ENV")
+    if ENV == "local":
+        os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'pms.settings.local')
+    elif ENV == "development":
+        os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'pms.settings.development')
+    elif ENV == "stage":
+        os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'pms.settings.stage')
+    elif ENV == "production":
+        os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'pms.settings.production')
+
     try:
         from django.core.management import execute_from_command_line
     except ImportError as exc:
