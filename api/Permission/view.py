@@ -3,6 +3,7 @@ from api.Permission.serializer import PermissionSerializer
 from rest_framework.viewsets import ModelViewSet
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import filters
+from api.permissions import CustomPermission
 
 class PermissionViewset(ModelViewSet):
     # Identify content types for models you want to exclude
@@ -11,6 +12,7 @@ class PermissionViewset(ModelViewSet):
     # Exclude the permissions associated with those content types
     queryset = Permission.objects.exclude(content_type__in=exclude_content_types)
     serializer_class = PermissionSerializer
+    permission_classes = [CustomPermission]
 
     filter_backends = [DjangoFilterBackend, filters.SearchFilter]
     filterset_fields = ['name', 'codename']

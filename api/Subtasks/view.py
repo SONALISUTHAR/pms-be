@@ -6,10 +6,12 @@ from api.Subtasks.serializer import SubtasksSerializer
 from rest_framework import filters
 from django_filters.rest_framework import DjangoFilterBackend
 from api.Subtasks.filters import SubtasksFilter
+from api.permissions import CustomPermission
 
 class SubtasksViewset(ModelViewSet):
     queryset = Subtask.objects.all().order_by("-timestamp")
     serializer_class = SubtasksSerializer
+    permission_classes = [CustomPermission]
 
     # def get_queryset(self):
     #     queryset = super().get_queryset()

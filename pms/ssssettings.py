@@ -42,9 +42,7 @@ REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': [
         'rest_framework.permissions.IsAuthenticatedOrReadOnly', # people can only read api who is not authorized
         'api.permissions.CustomPermission', #for role permission
-        # 'api.permissions.IsCompanyUserOrReadOnly',  # For company-level access
-        # 'api.permissions.IsProjectManagerOrReadOnly',  # For project-level access
-        # 'api.permissions.IsTeamLeaderOrReadOnly',  # For team-level access
+        # 'api.permissions.IsCompanyUser',
     ],
     #filter
     'DEFAULT_FILTER_BACKENDS': [
@@ -75,6 +73,26 @@ MIDDLEWARE = [
 ROOT_URLCONF = "pms.urls"
 
 CORS_ALLOWED_ORIGINS=True
+CORS_ALLOW_METHODS = [
+    'DELETE',
+    'GET',
+    'OPTIONS',
+    'PATCH',
+    'POST',
+    'PUT',
+]
+
+CORS_ALLOW_HEADERS = [
+    'accept',
+    'accept-encoding',
+    'authorization',
+    'content-type',
+    'dnt',
+    'origin',
+    'user-agent',
+    'x-csrftoken',
+    'x-requested-with',
+]
 
 # Correct
 CORS_ALLOWED_ORIGINS = [
@@ -157,3 +175,12 @@ STATICFILES_DIRS = [
 # https://docs.djangoproject.com/en/5.0/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+
+#------------------------------------------------------------------------------------------
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'khyati.humbingo@gmail.com'
+EMAIL_HOST_PASSWORD = 'zewq ilny lhdy ygcm'
