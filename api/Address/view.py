@@ -24,13 +24,18 @@ class AddressViewset(ModelViewSet):
 
         if user.is_superuser:
             # Superuser can access all addresses
-            return Address.objects.all().order_by("-timestamp")
+            return Address.objects.all().order_by("-updated_at")
 
         try:
             # Get the employee object related to the user
             employee = Employee.objects.get(user=user)
-            # Filter addresses by the company associated with the employee's address
-            return Address.objects.filter(employee_address_fk=employee).order_by("-timestamp")
+            
+            # Get the company related to the employee
+            company = employee.company
+
+            # Return addresses related to the company
+            return Address.objects.filter(company=company).order_by("-updated_at")
+
         except Employee.DoesNotExist:
             # Handle the case where the user has no associated Employee
             return Address.objects.none()

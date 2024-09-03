@@ -13,26 +13,25 @@ from rest_framework import serializers
 from django.conf import settings
 
 class PasswordResetRequestView(APIView):
-    permission_classes = [AllowAny]
+    permission_classes = [AllowAny]  # Allows access to any user, authenticated or not
 
     def post(self, request):
-        email = request.data.get('email')
-        user = User.objects.filter(email=email).first()
+        email = request.data.get('email')  # Get the email from the request data
+        user = User.objects.filter(email=email).first()  # Find the user associated with the email
         if user:
+            # Generate a token for the user
             token = default_token_generator.make_token(user)
+            # Encode the user's primary key to create a unique UID
             uid = urlsafe_base64_encode(force_bytes(user.pk))
-            reset_link = f"{settings.BASE_URL}/api/v1/passwordResetConfirm/{uid}/{token}/"
+            # Create a reset link containing the frontend URL, UID, and token
+            reset_link = f"{settings.BASE_URL}/pass-reset/{uid}/{token}"
 
-            # Store the reset link in a variable
-            click_this_link = reset_link
-
-            # Send HTML email
+            # Send an HTML email with the reset link
             subject = "Password Reset Request"
-            visible_token_part = f"/{token}/"
             message = (
                 f"Hi {user.username},<br><br>"
                 f"You requested a password reset. Click the link below to reset your password:<br>"
-                f'<a href="{click_this_link}">{visible_token_part}</a><br><br>'
+                f'<a href="{reset_link}">Reset Password</a><br><br>'
                 "If you did not request this, please ignore this email.<br><br>"
                 "Thank you."
             )
@@ -40,10 +39,13 @@ class PasswordResetRequestView(APIView):
             email.content_subtype = "html"  # Set the email content type to HTML
             email.send()
 
+        # Respond with a generic message to prevent email enumeration
         return Response(
             {"detail": "If an account with this email exists, a password reset link has been sent."},
             status=status.HTTP_200_OK
         )
+
+
 
 class PasswordResetConfirmSerializer(serializers.Serializer):
     new_password = serializers.CharField(write_only=True)
