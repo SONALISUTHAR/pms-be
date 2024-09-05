@@ -31,7 +31,7 @@ class EmployeeViewset(ModelViewSet):
             employee = Employee.objects.get(user=user)
             user_groups = user.groups.values_list('name', flat=True)
 
-            if 'backoffice' in user_groups or 'projectManager' in user_groups or 'teamLeader' in user_groups:
+            if 'backoffice' in user_groups or 'projectManager' in user_groups or 'teamLeader' in user_groups or 'employee' in user_groups:
                 # Backoffice, Project Manager, and Team Leader users can access all employees within the same company
                 return Employee.objects.filter(company=employee.company).order_by("-timestamp")
 
