@@ -225,3 +225,19 @@ class UserPermissionsView(APIView):
             })
 
         return Response(group_permissions)
+    
+
+class GetUserRolesView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        user = request.user
+        
+        if user.is_superuser:
+            # Superuser's roles include 'superuser' plus any other groups they belong to
+            roles = list(user.groups.values_list('name', flat=True)) + ["superuser"]
+        else:
+            # For other users, return the groups they belong to
+            roles = user.groups.values_list('name', flat=True)
+        
+        return Response({"roles": list(roles)}, status=status.HTTP_200_OK)
