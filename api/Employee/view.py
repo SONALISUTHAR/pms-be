@@ -1,7 +1,7 @@
 from rest_framework.viewsets import ModelViewSet
 from api.Employee.model import Employee
 from api.Employee.serializer import EmployeeSerializer
-
+from rest_framework.exceptions import PermissionDenied
 # Filters
 from rest_framework import filters
 from django_filters.rest_framework import DjangoFilterBackend
@@ -32,13 +32,16 @@ class EmployeeViewset(ModelViewSet):
             user_groups = user.groups.values_list('name', flat=True)
 
             if 'backoffice' in user_groups or 'projectManager' in user_groups or 'teamLeader' in user_groups:
-                # Backoffice, Project Manager, and Team Leader users can access all employees within the same company
+                # Users in these groups can see all employees in their company
                 return Employee.objects.filter(company=employee.company).order_by("-timestamp")
-
-            else:
-                # Default: return no employees if the user has no applicable group
-                return Employee.objects.none()
+            
+            if 'employee' in user_groups:
+                # An 'employee' can only see their own record
+                return Employee.objects.filter(user=user).order_by("-timestamp")
+            
+            # Default: raise PermissionDenied for users without access
+            raise PermissionDenied("You do not have permission to view this resource.")
 
         except Employee.DoesNotExist:
             # Handle the case where the user has no associated Employee
-            return Employee.objects.none()
+            raise PermissionDenied("You do not have permission to view this resource.")

@@ -3,7 +3,7 @@ from api.Employee.model import Employee
 
 class EmployeeSerializer(serializers.ModelSerializer):
 
-    address_title = serializers.SerializerMethodField()
+    # address_title = serializers.SerializerMethodField()
     position_title = serializers.SerializerMethodField()
     company_name = serializers.SerializerMethodField()
 
@@ -14,8 +14,8 @@ class EmployeeSerializer(serializers.ModelSerializer):
             'id',
             'name',
             'email',
-            'address',
-            'address_title',
+            # 'address',
+            # 'address_title',
             'phone',
             'about',
             'position',
@@ -28,10 +28,10 @@ class EmployeeSerializer(serializers.ModelSerializer):
             'user'
         ]
 
-    def get_address_title(self, obj):
-        if obj.address:
-            return obj.address.address
-        return 
+    # def get_address_title(self, obj):
+    #     if obj.address:
+    #         return obj.address.address
+    #     return 
     def get_position_title(self, obj):
         if obj.position:
             return obj.position.title
