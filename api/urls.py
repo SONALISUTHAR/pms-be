@@ -69,6 +69,6 @@ urlpatterns = [
     path('checkSuperuser/', CheckUserType.as_view(), name='checkSuperuser'),
     path('changeMyPassword/', ChangeMyPasswordView.as_view(), name='changeMyPassword'),
     path('passwordReset/', PasswordResetRequestView.as_view(), name='passwordResetRequest'),
-    # path('pass-reset/<str:temp_token>/', PasswordResetConfirmView.as_view(), name='pass-reset'),  #have put this in main urls.py due to do not want api/v1/ in path
+    # path('pass-reset/<str:temp_token>/', PasswordResetConfirmView.as_view(), name='pass-reset'),  # put it in security(auth) app's urls
     path('getUserRoles/', GetUserRolesView.as_view(), name = 'getUserRoles'),
 ]
