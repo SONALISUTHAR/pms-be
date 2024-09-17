@@ -44,7 +44,7 @@ class PasswordResetRequestView(APIView):
             email_message.send()
 
             return Response(
-                {"detail": "If an account with this email exists, a password reset link has been sent."},
+                {"detail": "A password reset link has been sent successfully."},
                 status=status.HTTP_200_OK
             )
         else:

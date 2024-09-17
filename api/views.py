@@ -158,7 +158,7 @@ def get_employee_by_project_id(request, project_id):
             'address': employee.address.id,
             'phone': employee.phone,
             'about': employee.about,
-            'position': employee.position.id,
+            # 'position': employee.position.id,
             'company': employee.company.id,
             'created_at': employee.created_at,
             'updated_at': employee.updated_at

@@ -10,7 +10,7 @@ from api.Comment import view as commentView
 from api.Address import view as addressView 
 from api.Subtasks import view as subtasksView
 from api.User import view as userView
-from api.Position import view as positionView
+# from api.Position import view as positionView
 from api.Role import view as roleView
 from api.Team import view as teamView
 from api.Permission import view as permissionView
@@ -29,7 +29,7 @@ router.register(r'user',userView.UserViewset, basename='user'),
 router.register(r'role',roleView.RoleViewset, basename='role'),
 router.register(r'address',addressView.AddressViewset, basename='address'),
 router.register(r'company',companyView.CompanyViewset, basename='company'),
-router.register(r'position',positionView.PositionViewset, basename='position'),
+# router.register(r'position',positionView.PositionViewset, basename='position'),
 router.register(r'employee',employeeView.EmployeeViewset, basename='employee'),
 router.register(r'status',statusView.StatusViewset, basename='status'),
 router.register(r'project',projectView.ProjectViewset, basename='project'),

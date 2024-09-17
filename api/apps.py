@@ -14,7 +14,7 @@ class ApiConfig(AppConfig):
         import api.Comment.model
         import api.Company.model
         import api.Employee.model
-        import api.Position.model
+        # import api.Position.model
         import api.Project.model
         import api.Status.model
         import api.Subtasks.model
