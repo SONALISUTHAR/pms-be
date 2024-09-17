@@ -46,7 +46,7 @@ class TasksSerializer(serializers.ModelSerializer):
         return obj.status.title if obj.status else None
 
     def get_owner_name(self, obj):
-        return obj.owner.name if obj.owner else None
+        return obj.owner.first_name if obj.owner else None
 
     def get_assignee_name(self, obj):
         return obj.assignee.name if obj.assignee else None

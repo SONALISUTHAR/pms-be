@@ -3,6 +3,10 @@ from api.Company.model import Company
 # from api.Position.model import Position
 from django.contrib.auth.models import User, Group, Permission
 import uuid
+from django.core.mail import send_mail
+from django.conf import settings
+import secrets
+import string
 
 class Employee(models.Model):
     id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
@@ -19,15 +23,21 @@ class Employee(models.Model):
 
     def __str__(self):
         return self.name
+    
+    def generate_random_password(self, length=12):
+        """Generate a secure random password."""
+        characters = string.ascii_letters + string.digits + string.punctuation
+        return ''.join(secrets.choice(characters) for _ in range(length))
 
     def save(self, *args, **kwargs):
-    # Check if user is not set and create a default user
+        # Check if the user is not set and create a default user
         if self.user is None:
-            # Create a new user
+            # Generate a random password
+            random_password = self.generate_random_password()
+
+            # Create a new user with the random password
             new_user = User.objects.create(username=self.name, email=self.email)
-            
-            # Set the user's password
-            new_user.set_password('Welcome@1')
+            new_user.set_password(random_password)
 
             # Check if the 'employee' group exists
             group_name = 'employee'
@@ -36,8 +46,9 @@ class Employee(models.Model):
             # If the group was created, assign the permissions
             if created:
                 codenames = [
-                    'view_company','change_subtask','view_status','view_project','view_subtask','view_task','change_task','view_team','view_group','view_user','view_address','delete_comment',
-                    'view_comment','change_comment','add_comment','view_employee','view_position',
+                    'view_company', 'change_subtask', 'view_status', 'view_project', 'view_subtask', 'view_task', 
+                    'change_task', 'view_team', 'view_group', 'view_user', 'view_address', 'delete_comment',
+                    'view_comment', 'change_comment', 'add_comment', 'view_employee', 'view_position',
                 ]
 
                 for codename in codenames:
@@ -56,3 +67,30 @@ class Employee(models.Model):
 
         # Call the real save() method
         super().save(*args, **kwargs)
+
+        # Send email to the newly created user with the random password
+        if self.user:
+            subject = 'Welcome to the Company'
+            message = f"""
+            Hi {self.name},
+
+            Welcome to the company! Your account has been created successfully.
+
+            Here are your login details:
+            Username: {self.user.username}
+            Password: {random_password}
+
+            You can log in using this username and the provided password. We recommend changing your password after logging in.
+
+            Best regards,
+            Company Team
+            """
+            recipient_list = [self.email]
+
+            send_mail(
+                subject=subject,
+                message=message,
+                from_email=settings.EMAIL_HOST_USER,
+                recipient_list=recipient_list,
+                fail_silently=False,
+            )

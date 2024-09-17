@@ -12,8 +12,9 @@ class Command(BaseCommand):
         # Import and run each seed script
         seed_scripts = [
             'api.management.commands.seed_user',
-            'api.management.commands.seed_address',
+            
             'api.management.commands.seed_company',
+            'api.management.commands.seed_address',
             # 'api.management.commands.seed_position',
             'api.management.commands.seed_employee',
             'api.management.commands.seed_status',    

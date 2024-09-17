@@ -162,6 +162,10 @@ CORS_ALLOW_HEADERS = [
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
+AUTHENTICATION_BACKENDS = [
+    'auth.email_login.EmailBackend',  # Replace 'yourapp' with your app name, here my app's name is auth
+    'django.contrib.auth.backends.ModelBackend',  # Keep this if you need the default username-based authentication
+]
 
 #------------------------------------------------------------------------------------------
 # EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'

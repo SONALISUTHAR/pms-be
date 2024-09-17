@@ -17,12 +17,12 @@ class Command(BaseCommand):
     def handle(self, *args, **kwargs):
         n = kwargs['n']
 
-        addresses = list(Address.objects.all())
+        # addresses = list(Address.objects.all())
         #employees = list(Employee.objects.all())
 
-        if not addresses:
-            self.stdout.write(self.style.ERROR('No Address instances available.'))
-            return
+        # if not addresses:
+        #     self.stdout.write(self.style.ERROR('No Address instances available.'))
+        #     return
 
         # if not employees:
         #     self.stdout.write(self.style.ERROR('No Employee instances available.'))
@@ -31,7 +31,7 @@ class Command(BaseCommand):
         company_types = ['IT', 'Non IT', 'OTHER']
 
         for _ in range(n):
-            address = random.choice(addresses)
+            # address = random.choice(addresses)
             # created_by = random.choice(employees)
             # updated_by = random.choice(employees)
             company_id = uuid.uuid4()
@@ -39,12 +39,12 @@ class Command(BaseCommand):
             company = Company.objects.create(
                 id=company_id,
                 name=fake.company(),
-                address=address,
+                # address=address,
                 description=fake.text(max_nb_chars=200),
                 type=random.choice(company_types),
                 active=random.choice([True, False]),
                 contact_person=fake.name(), 
-                contact_phone = contact_phone[:15],
+                contact_phone = contact_phone[:10],
                 contact_email=fake.email(), 
                 created_at=fake.date_time_this_year(),
                 updated_at=fake.date_time_this_year(),

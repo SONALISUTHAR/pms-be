@@ -1,6 +1,8 @@
 from django.core.management.base import BaseCommand
-from api.Address.model import Address  # Adjust the import to match the actual location of your model
-#from api.Employee.model import Employee  # Adjust the import to match the actual location of your model
+from api.Address.model import Address 
+from api.Employee.model import Employee
+from django.contrib.auth.models import User
+from api.Company.model import Company
 from faker import Faker
 import random
 import uuid
@@ -16,11 +18,21 @@ class Command(BaseCommand):
     def handle(self, *args, **kwargs):
         n = kwargs['n']
 
-        # employees = list(Employee.objects.all())
+        users = list(User.objects.all())
+        companies = list(Company.objects.all())
+        employees = list(Employee.objects.all())
 
-        # if not employees:
-        #     self.stdout.write(self.style.ERROR('No Employee instances available.'))
-        #     return
+        if not users:
+            self.stdout.write(self.style.ERROR('No User instances available.'))
+            return
+        
+        if not companies:
+            self.stdout.write(self.style.ERROR('No companies instances available.'))
+            return
+        
+        if not employees:
+            self.stdout.write(self.style.ERROR('No employee instances available.'))
+            return
 
         for _ in range(n):
             address = Address.objects.create(
@@ -29,10 +41,12 @@ class Command(BaseCommand):
                 city=fake.city(),
                 state=fake.state(),
                 pincode=fake.postcode(),
+                company=random.choice(companies),
+                employee=random.choice(employees),
                 created_at=fake.date_time_this_decade(),
                 updated_at=fake.date_time_this_decade(),
-                # created_by=random.choice(employees),
-                # updated_by=random.choice(employees),
-                timestamp=fake.date_time_this_decade()
+                created_by=random.choice(users),
+                updated_by=random.choice(users),
+                # timestamp=fake.date_time_this_decade()
             )
             self.stdout.write(self.style.SUCCESS(f'Successfully created Address: {address.id}'))

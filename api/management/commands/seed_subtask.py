@@ -61,7 +61,7 @@ class Command(BaseCommand):
                 description=fake.text(max_nb_chars=100),
                 project=project,
                 status=status,
-                owner=random.choice(employees),
+                owner=random.choice(users),
                 assignee=random.choice(employees),
                 tasks=task,
                 created_by=random.choice(users),

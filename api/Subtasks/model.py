@@ -12,7 +12,7 @@ class Subtask(models.Model):
     description=models.CharField(max_length=100, null=True, blank=True)
     project=models.ForeignKey(Project,on_delete=models.CASCADE, related_name='subtask_project_FK')
     status=models.ForeignKey(Status,on_delete=models.CASCADE, related_name='subtask_Status_FK')
-    owner=models.ForeignKey(Employee,on_delete=models.CASCADE, related_name='subtask_owner_employee_FK')
+    owner=models.ForeignKey(User,on_delete=models.CASCADE, related_name='subtask_owner_employee_FK')
     assignee=models.ForeignKey(Employee,on_delete=models.CASCADE, related_name='subtask_assign_employee_FK')
     tasks=models.ForeignKey(Task,on_delete=models.CASCADE, related_name='subtask_task_FK')
     created_at=models.DateTimeField(auto_now=True)

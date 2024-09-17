@@ -19,7 +19,7 @@ class Task(models.Model):
     ]
     tags=models.CharField(max_length=50,choices=TAGS_CHOICES)
     status=models.ForeignKey(Status,on_delete=models.CASCADE, related_name='task_status_FK')
-    owner=models.ForeignKey(Employee,on_delete=models.CASCADE, related_name='task_owner_employee_FK')
+    owner=models.ForeignKey(User,on_delete=models.CASCADE, related_name='task_owner_employee_FK')
     assignee=models.ForeignKey(Employee,on_delete=models.CASCADE, related_name='task_assign_employee_FK')
     team = models.ForeignKey(Team, on_delete=models.CASCADE, related_name='task_team_FK')
     comment=models.TextField()

@@ -10,7 +10,6 @@ class SubtasksSerializer(serializers.ModelSerializer):
     owner_name = serializers.SerializerMethodField()
     assignee_name = serializers.SerializerMethodField()
 
-
     class Meta:
         model=Subtask
         #fields="__all__"
@@ -37,7 +36,6 @@ class SubtasksSerializer(serializers.ModelSerializer):
             'timestamp'
         ]
 
-
     def get_created_by_user(self, obj):
         if obj.created_by:
             return obj.created_by.first_name
@@ -60,7 +58,7 @@ class SubtasksSerializer(serializers.ModelSerializer):
         return
     def get_owner_name(self, obj):
         if obj.owner:
-            return obj.owner.name
+            return obj.owner.first_name
         return
     def get_assignee_name(self, obj):
         if obj.assignee:

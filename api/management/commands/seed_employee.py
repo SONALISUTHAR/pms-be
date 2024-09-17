@@ -19,14 +19,14 @@ class Command(BaseCommand):
     def handle(self, *args, **kwargs):
         n = kwargs['n']
 
-        addresses = list(Address.objects.all())
+        # addresses = list(Address.objects.all())
         companies = list(Company.objects.all())
         # positions = list(Position.objects.all())
         users = list(User.objects.all())
 
-        if not addresses:
-            self.stdout.write(self.style.ERROR('No Address instances available.'))
-            return
+        # if not addresses:
+        #     self.stdout.write(self.style.ERROR('No Address instances available.'))
+        #     return
         
         if not companies:
             self.stdout.write(self.style.ERROR('No Company instances available.'))
@@ -41,7 +41,7 @@ class Command(BaseCommand):
             return
 
         for _ in range(n):
-            address = random.choice(addresses)
+            # address = random.choice(addresses)
             company = random.choice(companies)
             # position = random.choice(positions)
             user = random.choice(users)
@@ -50,7 +50,7 @@ class Command(BaseCommand):
                 id=uuid.uuid4(),
                 name=fake.name(),
                 email=fake.email(),
-                address=address,
+                # address=address,
                 phone=fake.phone_number()[:10],
                 about=fake.text(),
                 # position=position,
