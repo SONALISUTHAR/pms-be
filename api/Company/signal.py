@@ -89,10 +89,10 @@ def create_user_and_employee(sender, instance, created, **kwargs):
 
         # Create an Employee instance, using contact_email and contact_phone for Employee
         Employee.objects.create(
-            name=f'{instance.name}_admin',
+            name=f'{company_name_prefix}_admin{random_number}',
             email=instance.contact_email,
             phone=instance.contact_phone,
-            about=f'{instance.name} Manager',
+            about=f'{instance.name} Admin',
             company=instance,
             user=user
         )

@@ -7,6 +7,7 @@ from django.core.mail import send_mail
 from django.conf import settings
 import secrets
 import string
+from django.core.mail import BadHeaderError
 
 class Employee(models.Model):
     id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
@@ -30,6 +31,9 @@ class Employee(models.Model):
         return ''.join(secrets.choice(characters) for _ in range(length))
 
     def save(self, *args, **kwargs):
+        # Initialize the random_password variable
+        random_password = None
+
         # Check if the user is not set and create a default user
         if self.user is None:
             # Generate a random password
@@ -68,8 +72,8 @@ class Employee(models.Model):
         # Call the real save() method
         super().save(*args, **kwargs)
 
-        # Send email to the newly created user with the random password
-        if self.user:
+        # Send email to the newly created user with the random password if the user was just created
+        if random_password:
             subject = 'Welcome to the Company'
             message = f"""
             Hi {self.name},
@@ -77,7 +81,7 @@ class Employee(models.Model):
             Welcome to the company! Your account has been created successfully.
 
             Here are your login details:
-            Username: {self.user.username}
+            User Id: {self.user.username}
             Password: {random_password}
 
             You can log in using this username and the provided password. We recommend changing your password after logging in.
@@ -87,10 +91,15 @@ class Employee(models.Model):
             """
             recipient_list = [self.email]
 
-            send_mail(
-                subject=subject,
-                message=message,
-                from_email=settings.EMAIL_HOST_USER,
-                recipient_list=recipient_list,
-                fail_silently=False,
-            )
+            try:
+                send_mail(
+                    subject=subject,
+                    message=message,
+                    from_email=settings.EMAIL_HOST_USER,
+                    recipient_list=recipient_list,
+                    fail_silently=False,
+                )
+            except BadHeaderError:
+                print("Invalid header found.")
+            except Exception as e:
+                print(f"An error occurred: {e}")

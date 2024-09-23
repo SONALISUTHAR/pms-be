@@ -39,7 +39,14 @@ class PasswordResetRequestView(APIView):
                 "If you did not request this, please ignore this email.<br><br>"
                 "Thank you."
             )
-            email_message = EmailMessage(subject, message, to=[user.email])
+
+            # Use the same 'from_email' logic that worked in employee creation
+            email_message = EmailMessage(
+                subject=subject,
+                body=message,
+                from_email=settings.EMAIL_HOST_USER,  # Use authorized email here
+                to=[user.email]
+            )
             email_message.content_subtype = "html"
             email_message.send()
 
