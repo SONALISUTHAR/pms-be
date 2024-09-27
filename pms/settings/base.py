@@ -162,6 +162,10 @@ CORS_ALLOW_HEADERS = [
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
+AUTHENTICATION_BACKENDS = [
+    'auth.email_login.EmailBackend',  # Replace 'yourapp' with your app name, here my app's name is auth
+    'django.contrib.auth.backends.ModelBackend',  # Keep this if you need the default username-based authentication
+]
 
 #------------------------------------------------------------------------------------------
 # EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
@@ -173,9 +177,9 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 # EMAIL_HOST_PASSWORD = 'zxcvbnmIn@511#@#$'
 
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'smtp.gmail.com'
-EMAIL_PORT = 587
-EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'khyati.humbingo@gmail.com'
-EMAIL_HOST_PASSWORD = 'zewq ilny lhdy ygcm'
+EMAIL_BACKEND = os.getenv("EMAIL_BACKEND")
+EMAIL_HOST = os.getenv("EMAIL_HOST")
+EMAIL_PORT = os.getenv("EMAIL_PORT")
+EMAIL_USE_TLS = os.getenv("EMAIL_USE_TLS")
+EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER")
+EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD")

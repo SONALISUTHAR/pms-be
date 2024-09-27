@@ -8,7 +8,7 @@ class Company(models.Model):
     type=models.CharField(max_length=100)
     active=models.BooleanField(default=True)
     contact_person=models.CharField(max_length=255)
-    contact_phone=models.CharField(max_length=15)
+    contact_phone=models.CharField(max_length=10)
     contact_email=models.EmailField(max_length=50)
     created_at=models.DateTimeField(auto_now=True)
     updated_at=models.DateTimeField(auto_now=True)

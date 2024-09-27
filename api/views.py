@@ -47,7 +47,7 @@ def get_project_data(request, project_id):
                 'priority': task.priority,
                 'due_Date': task.due_Date,
                 'comment': task.comment,
-                'owner': task.owner.name,
+                'owner': task.owner.first_name,
             }
             task_data.append(task_dict)
 
@@ -64,7 +64,7 @@ def get_project_data(request, project_id):
                     'status_title': subtask.status.title if subtask.status else None,
                     'task_title': subtask.tasks.title,
                     'assignee_name':subtask.assignee.name,
-                    'owner_name':subtask.owner.name,
+                    'owner_name':subtask.owner.first_name,
                     'project_title':subtask.project.title
 
                 }
@@ -100,7 +100,7 @@ def get_task_data(request, task_id):
             'due_Date': task.due_Date,
             'comment': task.comment,
             'project_title': task.project.title,
-            'owner_name': task.owner.name,
+            'owner_name': task.owner.first_name,
             'created_by_employee': task.created_by.first_name,
             'updated_by_employee': task.updated_by.first_name,
         }
@@ -116,7 +116,7 @@ def get_task_data(request, task_id):
                 'status_title': subtask.status.title if subtask.status else None,
                 'task_title': subtask.tasks.title if subtask.tasks else None,
                 'assignee_name': subtask.assignee.name if subtask.assignee else None,
-                'owner_name': subtask.owner.name if subtask.owner else None,
+                'owner_name': subtask.owner.first_name if subtask.owner else None,
                 'project_title': subtask.project.title if subtask.project else None,
                 'created_by_employee': subtask.created_by.first_name if subtask.created_by else None,
                 'updated_by_employee': subtask.updated_by.first_name if subtask.updated_by else None,
@@ -158,7 +158,7 @@ def get_employee_by_project_id(request, project_id):
             'address': employee.address.id,
             'phone': employee.phone,
             'about': employee.about,
-            'position': employee.position.id,
+            # 'position': employee.position.id,
             'company': employee.company.id,
             'created_at': employee.created_at,
             'updated_at': employee.updated_at

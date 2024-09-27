@@ -1,50 +1,19 @@
-# api/Company/signals.py
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 from django.contrib.auth.models import User, Group, Permission
+from django.core.mail import send_mail
+from django.conf import settings
 from api.Company.model import Company
 from api.Employee.model import Employee
-from api.Position.model import Position
-from api.Address.model import Address
-
-# @receiver(post_save, sender=Company)
-# def create_user_and_employee(sender, instance, created, **kwargs):
-#     if created:
-#         # Use lowercase for the group name
-#         group_name = 'backoffice'
-#         group, group_created = Group.objects.get_or_create(name=group_name)
-
-#         if group_created:
-#             # Assign permissions to the 'backoffice' group
-#             permissions = [8, 33, 34, 35, 36, 65, 66, 67, 68, 44, 45, 46, 47, 48, 37, 38, 39, 40, 41, 42, 43, 44, 53, 54, 55, 56, 49, 50, 51, 52, 61, 62, 63, 64, 57, 58, 59, 60, 69, 70, 71, 72, 9, 10, 11, 12, 13, 14, 15, 16]
-#             for perm_id in permissions:
-#                 perm = Permission.objects.get(id=perm_id)
-#                 group.permissions.add(perm)
-#             group.save()
-
-#         # Create a User and assign to 'backoffice' group
-#         user = User.objects.create_user(
-#             username=f'{instance.name.lower()}_admin',
-#             password='Welcome@1',
-#         )
-#         user.groups.add(group)
-#         user.save()
-
-#         # Create an Employee instance
-#         position, _ = Position.objects.get_or_create(title='CompanyManager')
-
-#         Employee.objects.create(
-#             name=f'{instance.name}_admin',
-#             email=f'{instance.name.lower()}@example.com',
-#             phone='1234567890',
-#             about=f'{instance.name} Manager',
-#             position=position,
-#             company=instance,
-#             user=user
-#         )
+import random
+import secrets
+import string
 
 
-
+# Function to generate a random password
+def generate_random_password(length=12):
+    characters = string.ascii_letters + string.digits + string.punctuation
+    return ''.join(secrets.choice(characters) for _ in range(length))
 
 @receiver(post_save, sender=Company)
 def create_user_and_employee(sender, instance, created, **kwargs):
@@ -56,7 +25,6 @@ def create_user_and_employee(sender, instance, created, **kwargs):
                 'add_comment', 'change_comment', 'delete_comment', 'view_comment',
                 'change_company', 'view_company',
                 'add_employee', 'change_employee', 'delete_employee', 'view_employee',
-                'add_position', 'change_position', 'delete_position', 'view_position',
                 'add_project', 'change_project', 'delete_project', 'view_project',
                 'add_status', 'change_status', 'delete_status', 'view_status',
                 'add_subtask', 'change_subtask', 'delete_subtask', 'view_subtask',
@@ -69,7 +37,7 @@ def create_user_and_employee(sender, instance, created, **kwargs):
             ],
             'projectManager': [
                 'view_address', 'add_comment', 'change_comment', 'delete_comment', 'view_comment',
-                'change_company', 'view_employee', 'view_position', 'change_project', 'view_project',
+                'change_company', 'view_employee', 'change_project', 'view_project',
                 'view_status', 'add_subtask', 'change_subtask', 'delete_subtask', 'view_subtask',
                 'add_task', 'change_task', 'delete_task', 'view_task',
                 'add_team', 'change_team', 'delete_team', 'view_team',
@@ -77,7 +45,7 @@ def create_user_and_employee(sender, instance, created, **kwargs):
             ],
             'teamLeader': [
                 'view_project', 'view_address', 'add_comment', 'change_comment', 'delete_comment', 'view_comment',
-                'view_company', 'view_employee', 'view_position', 'view_status',
+                'view_company', 'view_employee', 'view_status',
                 'add_subtask', 'change_subtask', 'delete_subtask', 'view_subtask',
                 'add_task', 'change_task', 'delete_task', 'view_task',
                 'change_team', 'view_team',
@@ -101,22 +69,55 @@ def create_user_and_employee(sender, instance, created, **kwargs):
 
         # Create a User and assign to 'backoffice' group
         backoffice_group = Group.objects.get(name='backoffice')
+        company_name_prefix = instance.name[:3].lower()
+        random_number = random.randint(100, 999)
+
+        # Create the username
+        username = f'{company_name_prefix}_admin{random_number}'
+        # password = 'Welcome@1'
+        password = generate_random_password()
+
+        # Create the user, using company's contact_person as first name and contact_email as email
         user = User.objects.create_user(
-            username=f'{instance.name.lower()}_admin',
-            password='Welcome@1',
+            username=username,
+            password=password,
+            first_name=instance.contact_person,
+            email=instance.contact_email
         )
         user.groups.add(backoffice_group)
         user.save()
 
-        # Create an Employee instance
-        position, _ = Position.objects.get_or_create(title='CompanyManager')
-
+        # Create an Employee instance, using contact_email and contact_phone for Employee
         Employee.objects.create(
-            name=f'{instance.name}_admin',
-            email=f'{instance.name.lower()}@example.com',
-            phone='1234567890',
-            about=f'{instance.name} Manager',
-            position=position,
+            name=f'{company_name_prefix}_admin{random_number}',
+            email=instance.contact_email,
+            phone=instance.contact_phone,
+            about=f'{instance.name} Admin',
             company=instance,
             user=user
+        )
+
+        # Send email to the newly created user
+        subject = 'Your account has been created'
+        message = f"""
+        Hello {instance.contact_person},
+
+        Your company account has been created. Here are your login details:
+        
+        User Id: {user.email}
+        Password: {password}
+
+        You can log in and change your password after your first login.
+
+        Regards,
+        Your Company Team
+        """
+        recipient_list = [instance.contact_email]
+
+        send_mail(
+            subject=subject,
+            message=message,
+            from_email=settings.EMAIL_HOST_USER,
+            recipient_list=recipient_list,
+            fail_silently=False,
         )

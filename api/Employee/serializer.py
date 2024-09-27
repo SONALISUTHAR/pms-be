@@ -4,7 +4,7 @@ from api.Employee.model import Employee
 class EmployeeSerializer(serializers.ModelSerializer):
 
     # address_title = serializers.SerializerMethodField()
-    position_title = serializers.SerializerMethodField()
+    # position_title = serializers.SerializerMethodField()
     company_name = serializers.SerializerMethodField()
 
     class Meta:
@@ -18,8 +18,8 @@ class EmployeeSerializer(serializers.ModelSerializer):
             # 'address_title',
             'phone',
             'about',
-            'position',
-            'position_title',
+            # 'position',
+            # 'position_title',
             'company',
             'company_name',
             'created_at',
@@ -32,10 +32,10 @@ class EmployeeSerializer(serializers.ModelSerializer):
     #     if obj.address:
     #         return obj.address.address
     #     return 
-    def get_position_title(self, obj):
-        if obj.position:
-            return obj.position.title
-        return
+    # def get_position_title(self, obj):
+    #     if obj.position:
+    #         return obj.position.title
+    #     return
     def get_company_name(self, obj):
         if obj.company:
             return obj.company.name

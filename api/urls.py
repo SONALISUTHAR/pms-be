@@ -10,7 +10,7 @@ from api.Comment import view as commentView
 from api.Address import view as addressView 
 from api.Subtasks import view as subtasksView
 from api.User import view as userView
-from api.Position import view as positionView
+# from api.Position import view as positionView
 from api.Role import view as roleView
 from api.Team import view as teamView
 from api.Permission import view as permissionView
@@ -29,7 +29,7 @@ router.register(r'user',userView.UserViewset, basename='user'),
 router.register(r'role',roleView.RoleViewset, basename='role'),
 router.register(r'address',addressView.AddressViewset, basename='address'),
 router.register(r'company',companyView.CompanyViewset, basename='company'),
-router.register(r'position',positionView.PositionViewset, basename='position'),
+# router.register(r'position',positionView.PositionViewset, basename='position'),
 router.register(r'employee',employeeView.EmployeeViewset, basename='employee'),
 router.register(r'status',statusView.StatusViewset, basename='status'),
 router.register(r'project',projectView.ProjectViewset, basename='project'),
@@ -69,6 +69,6 @@ urlpatterns = [
     path('checkSuperuser/', CheckUserType.as_view(), name='checkSuperuser'),
     path('changeMyPassword/', ChangeMyPasswordView.as_view(), name='changeMyPassword'),
     path('passwordReset/', PasswordResetRequestView.as_view(), name='passwordResetRequest'),
-    # path('pass-reset/<str:temp_token>/', PasswordResetConfirmView.as_view(), name='pass-reset'),  #have put this in main urls.py due to do not want api/v1/ in path
+    # path('pass-reset/<str:temp_token>/', PasswordResetConfirmView.as_view(), name='pass-reset'),  # put it in security(auth) app's urls
     path('getUserRoles/', GetUserRolesView.as_view(), name = 'getUserRoles'),
 ]

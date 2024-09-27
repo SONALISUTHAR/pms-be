@@ -57,7 +57,7 @@ class Command(BaseCommand):
                 project=project,
                 tags=random.choice(['coding', 'testing', 'development']),
                 status=status,
-                owner=random.choice(employees),
+                owner=random.choice(users),
                 assignee=random.choice(employees),
                 team = random.choice(teams),
                 comment=fake.text(max_nb_chars=200),
