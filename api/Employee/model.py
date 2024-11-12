@@ -81,7 +81,7 @@ class Employee(models.Model):
             Welcome to the company! Your account has been created successfully.
 
             Here are your login details:
-            User Id: {self.user.username}
+            User Id: {self.user.email}
             Password: {random_password}
 
             You can log in using this username and the provided password. We recommend changing your password after logging in.

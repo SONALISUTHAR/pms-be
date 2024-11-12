@@ -14,7 +14,7 @@ from api.User import view as userView
 from api.Role import view as roleView
 from api.Team import view as teamView
 from api.Permission import view as permissionView
-from .views import get_project_data, get_task_data, get_employee_by_project_id, teamMembers, UserPermissionsView, CheckUserType, GetUserRolesView
+from .views import get_project_data, get_task_data, get_employee_by_project_id, teamMembers, UserPermissionsView, CheckUserType, GetUserRolesView, checkSuperuser
 from api.ProgressRateOfProject.view import project_completion_percentage, task_progress_percentage, team_progress_percentage
 from api.ChangeMyPassword.view import ChangeMyPasswordView
 from api.ForgetPassword.view import PasswordResetRequestView
@@ -66,9 +66,10 @@ urlpatterns = [
     path('teamProgressPercentage/<uuid:team_id>/',team_progress_percentage, name = 'teamProgressPercentage'),
     path('teamMembers/<uuid:team_id>/', teamMembers, name='teamMembers'),
     path('userPermissionList/', UserPermissionsView.as_view(), name='userPermissionList'),
-    path('checkSuperuser/', CheckUserType.as_view(), name='checkSuperuser'),
+    path('checkSuperuser/', checkSuperuser.as_view(), name='checkSuperuser'),
     path('changeMyPassword/', ChangeMyPasswordView.as_view(), name='changeMyPassword'),
     path('passwordReset/', PasswordResetRequestView.as_view(), name='passwordResetRequest'),
     # path('pass-reset/<str:temp_token>/', PasswordResetConfirmView.as_view(), name='pass-reset'),  # put it in security(auth) app's urls
     path('getUserRoles/', GetUserRolesView.as_view(), name = 'getUserRoles'),
+    path('checkUserType/', CheckUserType.as_view(), name='user-role'),
 ]
