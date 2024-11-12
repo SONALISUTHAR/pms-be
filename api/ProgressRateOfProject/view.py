@@ -21,12 +21,14 @@ def project_completion_percentage(request, project_id):
     in_progress_tasks = project.fk_tasks_project.filter(status__title__iexact='InProgress').count()
     blocked_tasks = project.fk_tasks_project.filter(status__title__iexact='Block').count()
     todo_tasks = project.fk_tasks_project.filter(status__title__iexact='TODO').count()
+    on_hold = project.fk_tasks_project.filter(status__title__iexact='onHold').count()
     
     # Calculate percentages
     completion_percentage = (completed_tasks / total_tasks) * 100 if total_tasks > 0 else 0
     in_progress_percentage = (in_progress_tasks / total_tasks) * 100 if total_tasks > 0 else 0
     block_percentage = (blocked_tasks / total_tasks) * 100 if total_tasks > 0 else 0
     todo_percentage = (todo_tasks / total_tasks) * 100 if total_tasks > 0 else 0
+    on_hold_percentage = (on_hold / total_tasks) * 100 if total_tasks > 0 else 0
     
     response_data = {
         'project_id': project_id,
@@ -34,6 +36,7 @@ def project_completion_percentage(request, project_id):
         'in_progress_percentage': in_progress_percentage,
         'block_percentage': block_percentage,
         'todo_percentage': todo_percentage,
+        'on_hold_percentage':on_hold_percentage,
     }
     
     return Response(response_data, status=status.HTTP_200_OK)
@@ -50,12 +53,14 @@ def task_progress_percentage(request, task_id):
     in_progress_subtasks = task.subtask_task_FK.filter(status__title__iexact='InProgress').count()
     blocked_subtasks = task.subtask_task_FK.filter(status__title__iexact='Block').count()
     todo_subtasks = task.subtask_task_FK.filter(status__title__iexact='TODO').count()
+    on_hold = task.subtask_task_FK.filter(status__title__iexact='onHold').count()
     
     # Calculate percentages
     completion_percentage = (completed_subtasks / total_subtasks) * 100 if total_subtasks > 0 else 0
     in_progress_percentage = (in_progress_subtasks / total_subtasks) * 100 if total_subtasks > 0 else 0
     block_percentage = (blocked_subtasks / total_subtasks) * 100 if total_subtasks > 0 else 0
     todo_percentage = (todo_subtasks / total_subtasks) * 100 if total_subtasks > 0 else 0
+    on_hold_percentage = (on_hold / total_subtasks) * 100 if total_subtasks > 0 else 0
     
     response_data = {
         'task_id': task_id,
@@ -63,6 +68,7 @@ def task_progress_percentage(request, task_id):
         'in_progress_percentage': in_progress_percentage,
         'block_percentage': block_percentage,
         'todo_percentage': todo_percentage,
+        'on_hold_percentage':on_hold_percentage,
     }
     
     return Response(response_data, status=status.HTTP_200_OK)
@@ -80,12 +86,14 @@ def team_progress_percentage(request, team_id):
     in_progress_tasks = tasks.filter(status__title__iexact='InProgress').count()
     blocked_tasks = tasks.filter(status__title__iexact='Block').count()
     todo_tasks = tasks.filter(status__title__iexact='TODO').count()
+    on_hold = tasks.filter(status__title__iexact='onHold').count()
     
     # Calculate percentages
     completion_percentage = (completed_tasks / total_tasks) * 100 if total_tasks > 0 else 0
     in_progress_percentage = (in_progress_tasks / total_tasks) * 100 if total_tasks > 0 else 0
     block_percentage = (blocked_tasks / total_tasks) * 100 if total_tasks > 0 else 0
     todo_percentage = (todo_tasks / total_tasks) * 100 if total_tasks > 0 else 0
+    on_hold_percentage = (on_hold / total_tasks) * 100 if total_tasks > 0 else 0
     
     response_data = {
         'team_id': team_id,
@@ -93,6 +101,7 @@ def team_progress_percentage(request, team_id):
         'in_progress_percentage': in_progress_percentage,
         'block_percentage': block_percentage,
         'todo_percentage': todo_percentage,
+        'on_hold_percentage':on_hold_percentage,
     }
     
     return Response(response_data, status=status.HTTP_200_OK)

@@ -29,7 +29,7 @@ class PasswordResetRequestView(APIView):
             temp_token = str(uuid.uuid4())
             cache.set(temp_token, {'uid': uid, 'token': token}, timeout=3600)  # Expires in 1 hour
 
-            reset_link = f"{settings.BASE_URL}/auth/pass-reset/{temp_token}/"
+            reset_link = f"{settings.BASE_URL}/pass-reset/{temp_token}/"
 
             subject = "Password Reset Request"
             message = (
