@@ -1,10 +1,13 @@
 from django.urls import path
-from rest_framework_simplejwt.views import (TokenObtainPairView)
-from .views import CustomTokenRefreshView, CustomTokenObtainPairView
+from .views import CustomTokenRefreshView, CustomTokenObtainPairView, EmployeeEmailLoginView
 from api.ForgetPassword.view import PasswordResetConfirmView
+
 urlpatterns = [
-    # path('token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
-    path('token/', CustomTokenObtainPairView.as_view(), name='token_obtain_pair'), #email as user_id
-    path('token/refresh/', CustomTokenRefreshView.as_view(), name='token_refresh'),
+    # existing password login
+    path('token/',         CustomTokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('token/refresh/', CustomTokenRefreshView.as_view(),    name='token_refresh'),
     path('pass-reset/<str:temp_token>/', PasswordResetConfirmView.as_view(), name='pass-reset'),
+
+    # employee email-only login
+    path('employee-login/', EmployeeEmailLoginView.as_view(), name='employee_email_login'),
 ]

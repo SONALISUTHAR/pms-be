@@ -1,3 +1,3 @@
 from django.db import models
 
-# Create your models here.
+# No models needed — email-only employee login is stateless (no OTP storage)
