@@ -7,10 +7,11 @@ class ProjectSerializer(serializers.ModelSerializer):
     created_by_user = serializers.SerializerMethodField()
     updated_by_user = serializers.SerializerMethodField()
     manager_name = serializers.SerializerMethodField()
+    created_by = serializers.PrimaryKeyRelatedField(read_only=True)
+    updated_by = serializers.PrimaryKeyRelatedField(read_only=True)
 
     class Meta:
         model=Project
-        #fields="__all__"
         fields=[
             'id',
             'title',

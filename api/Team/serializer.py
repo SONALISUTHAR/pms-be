@@ -9,6 +9,9 @@ class TeamSerializer(serializers.ModelSerializer):
     employees_name = serializers.SerializerMethodField(method_name='get_employees_name', read_only=True)
     leader_name = serializers.SerializerMethodField()
 
+    created_by = serializers.PrimaryKeyRelatedField(read_only=True)
+    updated_by = serializers.PrimaryKeyRelatedField(read_only=True)
+
     class Meta:
         model = Team
         fields = [

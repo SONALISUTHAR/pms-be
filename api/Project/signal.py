@@ -9,7 +9,7 @@ import re
 @receiver(post_save, sender=Project)
 def create_team_for_project(sender, instance, created, **kwargs):
     if created:
-        title_parts = re.split('[\s,-]', instance.title)
+        title_parts = re.split(r'[\s,-]', instance.title)
         first_word = title_parts[0]
         team_title = f"{first_word} - General Team" if len(title_parts) > 1 else f"{instance.title} - General Team"
         # Create the Team instance

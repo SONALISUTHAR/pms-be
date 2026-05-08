@@ -22,8 +22,11 @@ class TeamViewset(ModelViewSet):
     }
     search_fields = ['title', 'description']
 
+    def perform_create(self, serializer):
+        serializer.save(created_by=self.request.user, updated_by=self.request.user)
 
-
+    def perform_update(self, serializer):
+        serializer.save(updated_by=self.request.user)
 
     def get_queryset(self):
         user = self.request.user

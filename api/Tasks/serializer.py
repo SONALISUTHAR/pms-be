@@ -9,6 +9,11 @@ class TasksSerializer(serializers.ModelSerializer):
     created_by_user = serializers.SerializerMethodField()
     updated_by_user = serializers.SerializerMethodField()
     team_title = serializers.SerializerMethodField()
+    blocked_by = serializers.SerializerMethodField()
+    blocking = serializers.SerializerMethodField()
+
+    created_by = serializers.PrimaryKeyRelatedField(read_only=True)
+    updated_by = serializers.PrimaryKeyRelatedField(read_only=True)
 
     class Meta:
         model = Task
@@ -36,7 +41,21 @@ class TasksSerializer(serializers.ModelSerializer):
             'created_by_user',
             'updated_by',
             'updated_by_user',
-            'timestamp'
+            'timestamp',
+            'blocked_by',
+            'blocking',
+        ]
+
+    def get_blocked_by(self, obj):
+        return [
+            {'id': str(d.depends_on.id), 'title': d.depends_on.title}
+            for d in obj.dependencies.select_related('depends_on').all()
+        ]
+
+    def get_blocking(self, obj):
+        return [
+            {'id': str(d.task.id), 'title': d.task.title}
+            for d in obj.blocking.select_related('task').all()
         ]
 
     def get_project_title(self, obj):

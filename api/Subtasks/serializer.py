@@ -10,6 +10,9 @@ class SubtasksSerializer(serializers.ModelSerializer):
     owner_name = serializers.SerializerMethodField()
     assignee_name = serializers.SerializerMethodField()
 
+    created_by = serializers.PrimaryKeyRelatedField(read_only=True)
+    updated_by = serializers.PrimaryKeyRelatedField(read_only=True)
+
     class Meta:
         model=Subtask
         #fields="__all__"

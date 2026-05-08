@@ -14,6 +14,8 @@ from api.User import view as userView
 from api.Role import view as roleView
 from api.Team import view as teamView
 from api.Permission import view as permissionView
+from api.ActivityLog import view as activityLogView
+from api.TaskDependency import view as taskDependencyView
 from .views import get_project_data, get_task_data, get_employee_by_project_id, teamMembers, UserPermissionsView, CheckUserType, GetUserRolesView, checkSuperuser
 from api.ProgressRateOfProject.view import project_completion_percentage, task_progress_percentage, team_progress_percentage
 from api.ChangeMyPassword.view import ChangeMyPasswordView
@@ -37,7 +39,9 @@ router.register(r'team',teamView.TeamViewset, basename='team'),
 router.register(r'task',tasksView.TasksViewset, basename='task'),
 router.register(r'subtask',subtasksView.SubtasksViewset, basename='subtask'),
 router.register(r'comment',commentView.CommentViewset, basename='comment'),
-router.register(r'permission', permissionView.PermissionViewset, basename='permission'),
+router.register(r'permission', permissionView.PermissionViewset, basename='permission')
+router.register(r'activitylog', activityLogView.ActivityLogViewset, basename='activitylog')
+router.register(r'taskdependency', taskDependencyView.TaskDependencyViewset, basename='taskdependency'),
 
 
 # Create a schema view for drf-yasg
